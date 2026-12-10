@@ -1,0 +1,3144 @@
+{
+  "experiment": "supp-osdi-021-orthogonal-ablation",
+  "seeds": [
+    2026111501,
+    2026111502,
+    2026111503
+  ],
+  "zero_hash_direct_byte_verify": true,
+  "part1_ml_32a": {
+    "protocol": "supp-osdi-019 table9_ml aligned (32-Agent ML rollouts, 64 trials/round)",
+    "config": {
+      "slots": 32,
+      "trials_per_slot": 2,
+      "ds_dirs": 200,
+      "ds_files_per_dir": 200,
+      "ds_shards": 4096,
+      "ws_dirs": 100,
+      "ws_files_per_dir": 200,
+      "ws_weights": 4,
+      "ws_weight_mib": 16,
+      "step_b_dirs": 25,
+      "step_b_reads": 2500,
+      "step_c_preads": 1500,
+      "step_d_cfgs": 50,
+      "step_d_weight_patches": 16
+    },
+    "seeds": [
+      2026111501,
+      2026111502,
+      2026111503
+    ],
+    "arms": {
+      "step1b-delta-layout-9000": {
+        "label": "ML 32A Delta+Layout (:9000, no Packed)",
+        "backend": "dynamic",
+        "delta": true,
+        "packed": false,
+        "hint": "65536",
+        "layout_gates": [
+          true,
+          true
+        ],
+        "all_verified": true,
+        "stats": {
+          "pack_build_seconds": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "cv_pct": 0.0,
+            "rounds": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "workspace_prepare_seconds": {
+            "median": 0.164,
+            "min": 0.161,
+            "max": 0.166,
+            "cv_pct": 1.53,
+            "rounds": [
+              0.164,
+              0.166,
+              0.161
+            ]
+          },
+          "active_run_seconds": {
+            "median": 89.166,
+            "min": 88.559,
+            "max": 90.157,
+            "cv_pct": 0.9,
+            "rounds": [
+              88.559,
+              90.157,
+              89.166
+            ]
+          },
+          "upload_drain_max_seconds": {
+            "median": 1.272,
+            "min": 1.223,
+            "max": 1.273,
+            "cv_pct": 2.25,
+            "rounds": [
+              1.272,
+              1.273,
+              1.223
+            ]
+          },
+          "total_seconds": {
+            "median": 90.55,
+            "min": 89.994,
+            "max": 91.596,
+            "cv_pct": 0.9,
+            "rounds": [
+              89.994,
+              91.596,
+              90.55
+            ]
+          },
+          "tasks_per_hour": {
+            "median": 2544.46,
+            "min": 2515.4,
+            "max": 2560.17,
+            "cv_pct": 0.89,
+            "rounds": [
+              2560.17,
+              2515.4,
+              2544.46
+            ]
+          },
+          "step_b_median_s": {
+            "median": 40.887,
+            "min": 40.83,
+            "max": 41.221,
+            "cv_pct": 0.52,
+            "rounds": [
+              40.887,
+              41.221,
+              40.83
+            ]
+          },
+          "step_c_median_s": {
+            "median": 25.56,
+            "min": 25.234,
+            "max": 25.577,
+            "cv_pct": 0.76,
+            "rounds": [
+              25.234,
+              25.56,
+              25.577
+            ]
+          },
+          "step_d_median_s": {
+            "median": 19.608,
+            "min": 19.182,
+            "max": 21.333,
+            "cv_pct": 5.81,
+            "rounds": [
+              19.608,
+              21.333,
+              19.182
+            ]
+          },
+          "step_b_p50_ms": {
+            "median": 5.119,
+            "min": 5.09,
+            "max": 5.136,
+            "cv_pct": 0.45,
+            "rounds": [
+              5.09,
+              5.119,
+              5.136
+            ]
+          },
+          "step_b_p99_ms": {
+            "median": 14.664,
+            "min": 14.403,
+            "max": 14.873,
+            "cv_pct": 1.61,
+            "rounds": [
+              14.873,
+              14.403,
+              14.664
+            ]
+          },
+          "step_c_p50_ms": {
+            "median": 7.619,
+            "min": 7.597,
+            "max": 7.646,
+            "cv_pct": 0.32,
+            "rounds": [
+              7.619,
+              7.646,
+              7.597
+            ]
+          },
+          "step_c_p99_ms": {
+            "median": 26.587,
+            "min": 26.206,
+            "max": 27.062,
+            "cv_pct": 1.61,
+            "rounds": [
+              26.206,
+              27.062,
+              26.587
+            ]
+          },
+          "step_d_p50_ms": {
+            "median": 0.438,
+            "min": 0.436,
+            "max": 0.446,
+            "cv_pct": 1.21,
+            "rounds": [
+              0.446,
+              0.438,
+              0.436
+            ]
+          },
+          "step_d_p99_ms": {
+            "median": 407.896,
+            "min": 366.829,
+            "max": 425.533,
+            "cv_pct": 7.38,
+            "rounds": [
+              425.533,
+              407.896,
+              366.829
+            ]
+          },
+          "redis_rpcs_delta": {
+            "median": 5126412.0,
+            "min": 5037622.0,
+            "max": 5145258.0,
+            "cv_pct": 1.12,
+            "rounds": [
+              5145258.0,
+              5126412.0,
+              5037622.0
+            ]
+          },
+          "s3_gets": {
+            "median": 120803.0,
+            "min": 120613.0,
+            "max": 120950.0,
+            "cv_pct": 0.14,
+            "rounds": [
+              120803.0,
+              120950.0,
+              120613.0
+            ]
+          },
+          "s3_get_bytes": {
+            "median": 5268294172.0,
+            "min": 5259855524.0,
+            "max": 5272630812.0,
+            "cv_pct": 0.12,
+            "rounds": [
+              5272630812.0,
+              5268294172.0,
+              5259855524.0
+            ]
+          },
+          "s3_puts": {
+            "median": 7301.0,
+            "min": 7296.0,
+            "max": 7304.0,
+            "cv_pct": 0.06,
+            "rounds": [
+              7304.0,
+              7301.0,
+              7296.0
+            ]
+          },
+          "s3_put_bytes": {
+            "median": 147354132.0,
+            "min": 147354112.0,
+            "max": 147354144.0,
+            "cv_pct": 0.0,
+            "rounds": [
+              147354144.0,
+              147354132.0,
+              147354112.0
+            ]
+          },
+          "rustfs_shard_read_bytes": {
+            "median": 6491398636.0,
+            "min": 6487137508.0,
+            "max": 6496210956.0,
+            "cv_pct": 0.07,
+            "rounds": [
+              6496210956.0,
+              6491398636.0,
+              6487137508.0
+            ]
+          },
+          "diskstats_read_bytes": {
+            "median": 4583251968.0,
+            "min": 4572483584.0,
+            "max": 4591067136.0,
+            "cv_pct": 0.2,
+            "rounds": [
+              4583251968.0,
+              4591067136.0,
+              4572483584.0
+            ]
+          },
+          "diskstats_write_bytes": {
+            "median": 3977347072.0,
+            "min": 3940241408.0,
+            "max": 4116930560.0,
+            "cv_pct": 2.34,
+            "rounds": [
+              3977347072.0,
+              3940241408.0,
+              4116930560.0
+            ]
+          },
+          "client_peak_rss_mib": {
+            "median": 5902.08,
+            "min": 5901.07,
+            "max": 5902.57,
+            "cv_pct": 0.01,
+            "rounds": [
+              5902.08,
+              5902.57,
+              5901.07
+            ]
+          }
+        },
+        "rounds": [
+          {
+            "condition": "step1b-delta-layout-9000",
+            "round": 1,
+            "seed": 2026111501,
+            "backend": "dynamic",
+            "hint": "65536",
+            "slots": 32,
+            "total_trials": 64,
+            "pack_build_seconds": 0.0,
+            "workspace_prepare_seconds": 0.164,
+            "active_run_seconds": 88.559,
+            "upload_drain_max_seconds": 1.272,
+            "total_seconds": 89.994,
+            "tasks_per_hour": 2560.17,
+            "step_b_median_s": 40.887,
+            "step_c_median_s": 25.234,
+            "step_d_median_s": 19.608,
+            "step_b_p50_ms": 5.09,
+            "step_b_p99_ms": 14.873,
+            "step_c_p50_ms": 7.619,
+            "step_c_p99_ms": 26.206,
+            "step_d_p50_ms": 0.446,
+            "step_d_p99_ms": 425.533,
+            "redis_rpcs_delta": 5145258,
+            "s3_gets": 120803,
+            "s3_get_bytes": 5272630812,
+            "s3_puts": 7304,
+            "s3_put_bytes": 147354144,
+            "nvme_shard_read_bytes": 4583251968,
+            "nvme_shard_write_bytes": 3977347072,
+            "nvme_per_node": {
+              "A672": {
+                "read_bytes": 1136148480,
+                "write_bytes": 991395840
+              },
+              "A601": {
+                "read_bytes": 1146433536,
+                "write_bytes": 1071132672
+              },
+              "A635": {
+                "read_bytes": 1146249216,
+                "write_bytes": 843186176
+              },
+              "A368": {
+                "read_bytes": 1154420736,
+                "write_bytes": 1071632384
+              }
+            },
+            "client_peak_rss_mib": 5902.08,
+            "verification": {
+              "host": "A355",
+              "method": "direct_byte_for_byte_zero_hash",
+              "verified_bytes": 2227699712,
+              "mismatches": 0,
+              "verify_seconds": 18.97,
+              "passed": true
+            },
+            "layout_gates": {
+              "block_size_hint_enable": true,
+              "read_quantum_enable": true
+            },
+            "rustfs_container_env": {
+              "A672": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A601": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A635": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A368": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              }
+            },
+            "rustfs_shard_read_bytes": 6496210956,
+            "diskstats_read_bytes": 4583251968,
+            "diskstats_write_bytes": 3977347072,
+            "collector_physical_read_bytes": 4578021376,
+            "collector_physical_write_bytes": 4078600192,
+            "s3_puts_collector": 7304,
+            "s3_gets_collector": 120803
+          },
+          {
+            "condition": "step1b-delta-layout-9000",
+            "round": 2,
+            "seed": 2026111502,
+            "backend": "dynamic",
+            "hint": "65536",
+            "slots": 32,
+            "total_trials": 64,
+            "pack_build_seconds": 0.0,
+            "workspace_prepare_seconds": 0.166,
+            "active_run_seconds": 90.157,
+            "upload_drain_max_seconds": 1.273,
+            "total_seconds": 91.596,
+            "tasks_per_hour": 2515.4,
+            "step_b_median_s": 41.221,
+            "step_c_median_s": 25.56,
+            "step_d_median_s": 21.333,
+            "step_b_p50_ms": 5.119,
+            "step_b_p99_ms": 14.403,
+            "step_c_p50_ms": 7.646,
+            "step_c_p99_ms": 27.062,
+            "step_d_p50_ms": 0.438,
+            "step_d_p99_ms": 407.896,
+            "redis_rpcs_delta": 5126412,
+            "s3_gets": 120950,
+            "s3_get_bytes": 5268294172,
+            "s3_puts": 7301,
+            "s3_put_bytes": 147354132,
+            "nvme_shard_read_bytes": 4591067136,
+            "nvme_shard_write_bytes": 3940241408,
+            "nvme_per_node": {
+              "A672": {
+                "read_bytes": 1148010496,
+                "write_bytes": 990334976
+              },
+              "A601": {
+                "read_bytes": 1143058432,
+                "write_bytes": 1024090112
+              },
+              "A635": {
+                "read_bytes": 1149952000,
+                "write_bytes": 849121280
+              },
+              "A368": {
+                "read_bytes": 1150046208,
+                "write_bytes": 1076695040
+              }
+            },
+            "client_peak_rss_mib": 5902.57,
+            "verification": {
+              "host": "A355",
+              "method": "direct_byte_for_byte_zero_hash",
+              "verified_bytes": 2227699712,
+              "mismatches": 0,
+              "verify_seconds": 18.87,
+              "passed": true
+            },
+            "layout_gates": {
+              "block_size_hint_enable": true,
+              "read_quantum_enable": true
+            },
+            "rustfs_container_env": {
+              "A672": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A601": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A635": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A368": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              }
+            },
+            "rustfs_shard_read_bytes": 6491398636,
+            "diskstats_read_bytes": 4591067136,
+            "diskstats_write_bytes": 3940241408,
+            "collector_physical_read_bytes": 4585578496,
+            "collector_physical_write_bytes": 3961888768,
+            "s3_puts_collector": 7301,
+            "s3_gets_collector": 120950
+          },
+          {
+            "condition": "step1b-delta-layout-9000",
+            "round": 3,
+            "seed": 2026111503,
+            "backend": "dynamic",
+            "hint": "65536",
+            "slots": 32,
+            "total_trials": 64,
+            "pack_build_seconds": 0.0,
+            "workspace_prepare_seconds": 0.161,
+            "active_run_seconds": 89.166,
+            "upload_drain_max_seconds": 1.223,
+            "total_seconds": 90.55,
+            "tasks_per_hour": 2544.46,
+            "step_b_median_s": 40.83,
+            "step_c_median_s": 25.577,
+            "step_d_median_s": 19.182,
+            "step_b_p50_ms": 5.136,
+            "step_b_p99_ms": 14.664,
+            "step_c_p50_ms": 7.597,
+            "step_c_p99_ms": 26.587,
+            "step_d_p50_ms": 0.436,
+            "step_d_p99_ms": 366.829,
+            "redis_rpcs_delta": 5037622,
+            "s3_gets": 120613,
+            "s3_get_bytes": 5259855524,
+            "s3_puts": 7296,
+            "s3_put_bytes": 147354112,
+            "nvme_shard_read_bytes": 4572483584,
+            "nvme_shard_write_bytes": 4116930560,
+            "nvme_per_node": {
+              "A672": {
+                "read_bytes": 1135964160,
+                "write_bytes": 1076879360
+              },
+              "A601": {
+                "read_bytes": 1138786304,
+                "write_bytes": 1058779136
+              },
+              "A635": {
+                "read_bytes": 1149599744,
+                "write_bytes": 852807680
+              },
+              "A368": {
+                "read_bytes": 1148133376,
+                "write_bytes": 1128464384
+              }
+            },
+            "client_peak_rss_mib": 5901.07,
+            "verification": {
+              "host": "A355",
+              "method": "direct_byte_for_byte_zero_hash",
+              "verified_bytes": 2227699712,
+              "mismatches": 0,
+              "verify_seconds": 18.9,
+              "passed": true
+            },
+            "layout_gates": {
+              "block_size_hint_enable": true,
+              "read_quantum_enable": true
+            },
+            "rustfs_container_env": {
+              "A672": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A601": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A635": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A368": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              }
+            },
+            "rustfs_shard_read_bytes": 6487137508,
+            "diskstats_read_bytes": 4572483584,
+            "diskstats_write_bytes": 4116930560,
+            "collector_physical_read_bytes": 4566835200,
+            "collector_physical_write_bytes": 4117286912,
+            "s3_puts_collector": 7296,
+            "s3_gets_collector": 120613
+          }
+        ]
+      },
+      "step3b-full-packed-sync1m-9000": {
+        "label": "ML 32A Delta+Packed + Sync1M (:9000 sync engine, hints OFF)",
+        "backend": "dynamic",
+        "delta": true,
+        "packed": true,
+        "hint": "off",
+        "layout_gates": [
+          false,
+          false
+        ],
+        "all_verified": true,
+        "stats": {
+          "pack_build_seconds": {
+            "median": 233.33,
+            "min": 232.246,
+            "max": 233.947,
+            "cv_pct": 0.37,
+            "rounds": [
+              233.33,
+              232.246,
+              233.947
+            ]
+          },
+          "workspace_prepare_seconds": {
+            "median": 0.18,
+            "min": 0.178,
+            "max": 0.181,
+            "cv_pct": 0.85,
+            "rounds": [
+              0.178,
+              0.18,
+              0.181
+            ]
+          },
+          "active_run_seconds": {
+            "median": 78.214,
+            "min": 76.198,
+            "max": 79.128,
+            "cv_pct": 1.92,
+            "rounds": [
+              76.198,
+              79.128,
+              78.214
+            ]
+          },
+          "upload_drain_max_seconds": {
+            "median": 1.271,
+            "min": 1.269,
+            "max": 1.272,
+            "cv_pct": 0.12,
+            "rounds": [
+              1.271,
+              1.269,
+              1.272
+            ]
+          },
+          "total_seconds": {
+            "median": 79.667,
+            "min": 77.647,
+            "max": 80.578,
+            "cv_pct": 1.88,
+            "rounds": [
+              77.647,
+              80.578,
+              79.667
+            ]
+          },
+          "tasks_per_hour": {
+            "median": 2892.03,
+            "min": 2859.35,
+            "max": 2967.28,
+            "cv_pct": 1.91,
+            "rounds": [
+              2967.28,
+              2859.35,
+              2892.03
+            ]
+          },
+          "step_b_median_s": {
+            "median": 33.716,
+            "min": 32.668,
+            "max": 33.762,
+            "cv_pct": 1.84,
+            "rounds": [
+              32.668,
+              33.716,
+              33.762
+            ]
+          },
+          "step_c_median_s": {
+            "median": 16.813,
+            "min": 16.451,
+            "max": 17.864,
+            "cv_pct": 4.37,
+            "rounds": [
+              16.451,
+              17.864,
+              16.813
+            ]
+          },
+          "step_d_median_s": {
+            "median": 18.698,
+            "min": 18.581,
+            "max": 19.386,
+            "cv_pct": 2.33,
+            "rounds": [
+              18.581,
+              19.386,
+              18.698
+            ]
+          },
+          "step_b_p50_ms": {
+            "median": 4.626,
+            "min": 4.578,
+            "max": 4.845,
+            "cv_pct": 3.08,
+            "rounds": [
+              4.578,
+              4.845,
+              4.626
+            ]
+          },
+          "step_b_p99_ms": {
+            "median": 11.529,
+            "min": 10.783,
+            "max": 11.866,
+            "cv_pct": 4.81,
+            "rounds": [
+              11.866,
+              10.783,
+              11.529
+            ]
+          },
+          "step_c_p50_ms": {
+            "median": 3.185,
+            "min": 2.944,
+            "max": 3.477,
+            "cv_pct": 8.38,
+            "rounds": [
+              2.944,
+              3.477,
+              3.185
+            ]
+          },
+          "step_c_p99_ms": {
+            "median": 72.345,
+            "min": 61.752,
+            "max": 75.226,
+            "cv_pct": 9.81,
+            "rounds": [
+              61.752,
+              75.226,
+              72.345
+            ]
+          },
+          "step_d_p50_ms": {
+            "median": 0.468,
+            "min": 0.46,
+            "max": 0.475,
+            "cv_pct": 1.6,
+            "rounds": [
+              0.468,
+              0.475,
+              0.46
+            ]
+          },
+          "step_d_p99_ms": {
+            "median": 416.311,
+            "min": 328.574,
+            "max": 432.785,
+            "cv_pct": 13.46,
+            "rounds": [
+              328.574,
+              432.785,
+              416.311
+            ]
+          },
+          "redis_rpcs_delta": {
+            "median": 799258.0,
+            "min": 797653.0,
+            "max": 799763.0,
+            "cv_pct": 0.14,
+            "rounds": [
+              799763.0,
+              799258.0,
+              797653.0
+            ]
+          },
+          "s3_gets": {
+            "median": 3622.0,
+            "min": 3458.0,
+            "max": 3761.0,
+            "cv_pct": 4.19,
+            "rounds": [
+              3622.0,
+              3761.0,
+              3458.0
+            ]
+          },
+          "s3_get_bytes": {
+            "median": 2429842361.0,
+            "min": 2418233904.0,
+            "max": 2438901576.0,
+            "cv_pct": 0.43,
+            "rounds": [
+              2429842361.0,
+              2438901576.0,
+              2418233904.0
+            ]
+          },
+          "s3_puts": {
+            "median": 7301.0,
+            "min": 7296.0,
+            "max": 7304.0,
+            "cv_pct": 0.06,
+            "rounds": [
+              7304.0,
+              7301.0,
+              7296.0
+            ]
+          },
+          "s3_put_bytes": {
+            "median": 147354132.0,
+            "min": 147354112.0,
+            "max": 147354144.0,
+            "cv_pct": 0.0,
+            "rounds": [
+              147354144.0,
+              147354132.0,
+              147354112.0
+            ]
+          },
+          "rustfs_shard_read_bytes": {
+            "median": 5232227934.0,
+            "min": 5042721463.0,
+            "max": 5400785033.0,
+            "cv_pct": 3.42,
+            "rounds": [
+              5232227934.0,
+              5400785033.0,
+              5042721463.0
+            ]
+          },
+          "diskstats_read_bytes": {
+            "median": 2569863168.0,
+            "min": 2562490368.0,
+            "max": 2592288768.0,
+            "cv_pct": 0.6,
+            "rounds": [
+              2562490368.0,
+              2592288768.0,
+              2569863168.0
+            ]
+          },
+          "diskstats_write_bytes": {
+            "median": 3671085056.0,
+            "min": 3629719552.0,
+            "max": 3693895680.0,
+            "cv_pct": 0.89,
+            "rounds": [
+              3629719552.0,
+              3693895680.0,
+              3671085056.0
+            ]
+          },
+          "client_peak_rss_mib": {
+            "median": 5600.39,
+            "min": 5597.66,
+            "max": 5600.97,
+            "cv_pct": 0.03,
+            "rounds": [
+              5600.39,
+              5597.66,
+              5600.97
+            ]
+          }
+        },
+        "rounds": [
+          {
+            "condition": "step3b-full-packed-sync1m-9000",
+            "round": 1,
+            "seed": 2026111501,
+            "backend": "dynamic",
+            "hint": "off",
+            "slots": 32,
+            "total_trials": 64,
+            "pack_build_seconds": 233.33,
+            "workspace_prepare_seconds": 0.178,
+            "active_run_seconds": 76.198,
+            "upload_drain_max_seconds": 1.271,
+            "total_seconds": 77.647,
+            "tasks_per_hour": 2967.28,
+            "step_b_median_s": 32.668,
+            "step_c_median_s": 16.451,
+            "step_d_median_s": 18.581,
+            "step_b_p50_ms": 4.578,
+            "step_b_p99_ms": 11.866,
+            "step_c_p50_ms": 2.944,
+            "step_c_p99_ms": 61.752,
+            "step_d_p50_ms": 0.468,
+            "step_d_p99_ms": 328.574,
+            "redis_rpcs_delta": 799763,
+            "s3_gets": 3622,
+            "s3_get_bytes": 2429842361,
+            "s3_puts": 7304,
+            "s3_put_bytes": 147354144,
+            "nvme_shard_read_bytes": 2562490368,
+            "nvme_shard_write_bytes": 3629719552,
+            "nvme_per_node": {
+              "A672": {
+                "read_bytes": 710795264,
+                "write_bytes": 964567040
+              },
+              "A601": {
+                "read_bytes": 566304768,
+                "write_bytes": 922329088
+              },
+              "A635": {
+                "read_bytes": 610603008,
+                "write_bytes": 760614912
+              },
+              "A368": {
+                "read_bytes": 674787328,
+                "write_bytes": 982208512
+              }
+            },
+            "client_peak_rss_mib": 5600.39,
+            "verification": {
+              "host": "A355",
+              "method": "direct_byte_for_byte_zero_hash",
+              "verified_bytes": 2227699712,
+              "mismatches": 0,
+              "verify_seconds": 20.71,
+              "passed": true
+            },
+            "layout_gates": {
+              "block_size_hint_enable": false,
+              "read_quantum_enable": false
+            },
+            "rustfs_container_env": {
+              "A672": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A601": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A635": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A368": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              }
+            },
+            "rustfs_shard_read_bytes": 5232227934,
+            "diskstats_read_bytes": 2562490368,
+            "diskstats_write_bytes": 3629719552,
+            "collector_physical_read_bytes": 2563919872,
+            "collector_physical_write_bytes": 3648602112,
+            "s3_puts_collector": 7304,
+            "s3_gets_collector": 3622
+          },
+          {
+            "condition": "step3b-full-packed-sync1m-9000",
+            "round": 2,
+            "seed": 2026111502,
+            "backend": "dynamic",
+            "hint": "off",
+            "slots": 32,
+            "total_trials": 64,
+            "pack_build_seconds": 232.246,
+            "workspace_prepare_seconds": 0.18,
+            "active_run_seconds": 79.128,
+            "upload_drain_max_seconds": 1.269,
+            "total_seconds": 80.578,
+            "tasks_per_hour": 2859.35,
+            "step_b_median_s": 33.716,
+            "step_c_median_s": 17.864,
+            "step_d_median_s": 19.386,
+            "step_b_p50_ms": 4.845,
+            "step_b_p99_ms": 10.783,
+            "step_c_p50_ms": 3.477,
+            "step_c_p99_ms": 75.226,
+            "step_d_p50_ms": 0.475,
+            "step_d_p99_ms": 432.785,
+            "redis_rpcs_delta": 799258,
+            "s3_gets": 3761,
+            "s3_get_bytes": 2438901576,
+            "s3_puts": 7301,
+            "s3_put_bytes": 147354132,
+            "nvme_shard_read_bytes": 2592288768,
+            "nvme_shard_write_bytes": 3693895680,
+            "nvme_per_node": {
+              "A672": {
+                "read_bytes": 628215808,
+                "write_bytes": 931262464
+              },
+              "A601": {
+                "read_bytes": 669937664,
+                "write_bytes": 929071104
+              },
+              "A635": {
+                "read_bytes": 612155392,
+                "write_bytes": 768024576
+              },
+              "A368": {
+                "read_bytes": 681979904,
+                "write_bytes": 1065537536
+              }
+            },
+            "client_peak_rss_mib": 5597.66,
+            "verification": {
+              "host": "A355",
+              "method": "direct_byte_for_byte_zero_hash",
+              "verified_bytes": 2227699712,
+              "mismatches": 0,
+              "verify_seconds": 20.3,
+              "passed": true
+            },
+            "layout_gates": {
+              "block_size_hint_enable": false,
+              "read_quantum_enable": false
+            },
+            "rustfs_container_env": {
+              "A672": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A601": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A635": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A368": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              }
+            },
+            "rustfs_shard_read_bytes": 5400785033,
+            "diskstats_read_bytes": 2592288768,
+            "diskstats_write_bytes": 3693895680,
+            "collector_physical_read_bytes": 2589163520,
+            "collector_physical_write_bytes": 3689279488,
+            "s3_puts_collector": 7301,
+            "s3_gets_collector": 3761
+          },
+          {
+            "condition": "step3b-full-packed-sync1m-9000",
+            "round": 3,
+            "seed": 2026111503,
+            "backend": "dynamic",
+            "hint": "off",
+            "slots": 32,
+            "total_trials": 64,
+            "pack_build_seconds": 233.947,
+            "workspace_prepare_seconds": 0.181,
+            "active_run_seconds": 78.214,
+            "upload_drain_max_seconds": 1.272,
+            "total_seconds": 79.667,
+            "tasks_per_hour": 2892.03,
+            "step_b_median_s": 33.762,
+            "step_c_median_s": 16.813,
+            "step_d_median_s": 18.698,
+            "step_b_p50_ms": 4.626,
+            "step_b_p99_ms": 11.529,
+            "step_c_p50_ms": 3.185,
+            "step_c_p99_ms": 72.345,
+            "step_d_p50_ms": 0.46,
+            "step_d_p99_ms": 416.311,
+            "redis_rpcs_delta": 797653,
+            "s3_gets": 3458,
+            "s3_get_bytes": 2418233904,
+            "s3_puts": 7296,
+            "s3_put_bytes": 147354112,
+            "nvme_shard_read_bytes": 2569863168,
+            "nvme_shard_write_bytes": 3671085056,
+            "nvme_per_node": {
+              "A672": {
+                "read_bytes": 625106944,
+                "write_bytes": 932741120
+              },
+              "A601": {
+                "read_bytes": 766500864,
+                "write_bytes": 957964288
+              },
+              "A635": {
+                "read_bytes": 609288192,
+                "write_bytes": 755388416
+              },
+              "A368": {
+                "read_bytes": 568967168,
+                "write_bytes": 1024991232
+              }
+            },
+            "client_peak_rss_mib": 5600.97,
+            "verification": {
+              "host": "A355",
+              "method": "direct_byte_for_byte_zero_hash",
+              "verified_bytes": 2227699712,
+              "mismatches": 0,
+              "verify_seconds": 19.99,
+              "passed": true
+            },
+            "layout_gates": {
+              "block_size_hint_enable": false,
+              "read_quantum_enable": false
+            },
+            "rustfs_container_env": {
+              "A672": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A601": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A635": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A368": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              }
+            },
+            "rustfs_shard_read_bytes": 5042721463,
+            "diskstats_read_bytes": 2569863168,
+            "diskstats_write_bytes": 3671085056,
+            "collector_physical_read_bytes": 2571460608,
+            "collector_physical_write_bytes": 3687907328,
+            "s3_puts_collector": 7296,
+            "s3_gets_collector": 3458
+          }
+        ]
+      },
+      "step3-full-graftfs": {
+        "label": "ML 32A Full GraftFS (:9000 sync engine + (B,q) hints ON, matched-binary)",
+        "backend": "dynamic",
+        "delta": true,
+        "packed": true,
+        "hint": "65536",
+        "layout_gates": [
+          true,
+          true
+        ],
+        "all_verified": true,
+        "stats": {
+          "pack_build_seconds": {
+            "median": 240.283,
+            "min": 239.79,
+            "max": 245.226,
+            "cv_pct": 1.25,
+            "rounds": [
+              240.283,
+              245.226,
+              239.79
+            ]
+          },
+          "workspace_prepare_seconds": {
+            "median": 0.165,
+            "min": 0.163,
+            "max": 0.168,
+            "cv_pct": 1.53,
+            "rounds": [
+              0.163,
+              0.165,
+              0.168
+            ]
+          },
+          "active_run_seconds": {
+            "median": 78.966,
+            "min": 78.21,
+            "max": 80.005,
+            "cv_pct": 1.14,
+            "rounds": [
+              80.005,
+              78.21,
+              78.966
+            ]
+          },
+          "upload_drain_max_seconds": {
+            "median": 1.273,
+            "min": 1.268,
+            "max": 1.273,
+            "cv_pct": 0.23,
+            "rounds": [
+              1.268,
+              1.273,
+              1.273
+            ]
+          },
+          "total_seconds": {
+            "median": 80.407,
+            "min": 79.648,
+            "max": 81.436,
+            "cv_pct": 1.12,
+            "rounds": [
+              81.436,
+              79.648,
+              80.407
+            ]
+          },
+          "tasks_per_hour": {
+            "median": 2865.42,
+            "min": 2829.21,
+            "max": 2892.71,
+            "cv_pct": 1.11,
+            "rounds": [
+              2829.21,
+              2892.71,
+              2865.42
+            ]
+          },
+          "step_b_median_s": {
+            "median": 33.624,
+            "min": 33.315,
+            "max": 35.469,
+            "cv_pct": 3.46,
+            "rounds": [
+              35.469,
+              33.315,
+              33.624
+            ]
+          },
+          "step_c_median_s": {
+            "median": 16.885,
+            "min": 16.464,
+            "max": 16.986,
+            "cv_pct": 1.64,
+            "rounds": [
+              16.885,
+              16.986,
+              16.464
+            ]
+          },
+          "step_d_median_s": {
+            "median": 20.492,
+            "min": 19.165,
+            "max": 21.052,
+            "cv_pct": 4.73,
+            "rounds": [
+              21.052,
+              19.165,
+              20.492
+            ]
+          },
+          "step_b_p50_ms": {
+            "median": 4.69,
+            "min": 4.615,
+            "max": 4.836,
+            "cv_pct": 2.4,
+            "rounds": [
+              4.836,
+              4.615,
+              4.69
+            ]
+          },
+          "step_b_p99_ms": {
+            "median": 11.248,
+            "min": 11.197,
+            "max": 11.396,
+            "cv_pct": 0.92,
+            "rounds": [
+              11.197,
+              11.396,
+              11.248
+            ]
+          },
+          "step_c_p50_ms": {
+            "median": 3.562,
+            "min": 3.08,
+            "max": 3.577,
+            "cv_pct": 7.94,
+            "rounds": [
+              3.562,
+              3.08,
+              3.577
+            ]
+          },
+          "step_c_p99_ms": {
+            "median": 68.177,
+            "min": 59.517,
+            "max": 70.511,
+            "cv_pct": 8.5,
+            "rounds": [
+              59.517,
+              68.177,
+              70.511
+            ]
+          },
+          "step_d_p50_ms": {
+            "median": 0.477,
+            "min": 0.456,
+            "max": 0.511,
+            "cv_pct": 5.82,
+            "rounds": [
+              0.511,
+              0.456,
+              0.477
+            ]
+          },
+          "step_d_p99_ms": {
+            "median": 351.743,
+            "min": 341.323,
+            "max": 594.936,
+            "cv_pct": 40.8,
+            "rounds": [
+              351.743,
+              594.936,
+              341.323
+            ]
+          },
+          "redis_rpcs_delta": {
+            "median": 796526.0,
+            "min": 795964.0,
+            "max": 797766.0,
+            "cv_pct": 0.12,
+            "rounds": [
+              795964.0,
+              797766.0,
+              796526.0
+            ]
+          },
+          "s3_gets": {
+            "median": 3203.0,
+            "min": 3168.0,
+            "max": 3822.0,
+            "cv_pct": 11.49,
+            "rounds": [
+              3168.0,
+              3822.0,
+              3203.0
+            ]
+          },
+          "s3_get_bytes": {
+            "median": 2402300104.0,
+            "min": 2401393578.0,
+            "max": 2442164005.0,
+            "cv_pct": 0.97,
+            "rounds": [
+              2401393578.0,
+              2442164005.0,
+              2402300104.0
+            ]
+          },
+          "s3_puts": {
+            "median": 7301.0,
+            "min": 7296.0,
+            "max": 7304.0,
+            "cv_pct": 0.06,
+            "rounds": [
+              7304.0,
+              7301.0,
+              7296.0
+            ]
+          },
+          "s3_put_bytes": {
+            "median": 147354132.0,
+            "min": 147354112.0,
+            "max": 147354144.0,
+            "cv_pct": 0.0,
+            "rounds": [
+              147354144.0,
+              147354132.0,
+              147354112.0
+            ]
+          },
+          "rustfs_shard_read_bytes": {
+            "median": 2502434480.0,
+            "min": 2501693092.0,
+            "max": 2546452195.0,
+            "cv_pct": 1.02,
+            "rounds": [
+              2501693092.0,
+              2546452195.0,
+              2502434480.0
+            ]
+          },
+          "diskstats_read_bytes": {
+            "median": 2569682944.0,
+            "min": 2543755264.0,
+            "max": 2570223616.0,
+            "cv_pct": 0.59,
+            "rounds": [
+              2570223616.0,
+              2543755264.0,
+              2569682944.0
+            ]
+          },
+          "diskstats_write_bytes": {
+            "median": 3644690432.0,
+            "min": 3592306688.0,
+            "max": 3662364672.0,
+            "cv_pct": 1.0,
+            "rounds": [
+              3662364672.0,
+              3592306688.0,
+              3644690432.0
+            ]
+          },
+          "client_peak_rss_mib": {
+            "median": 5600.47,
+            "min": 5594.93,
+            "max": 5601.0,
+            "cv_pct": 0.06,
+            "rounds": [
+              5600.47,
+              5601.0,
+              5594.93
+            ]
+          }
+        },
+        "rounds": [
+          {
+            "condition": "step3-full-graftfs",
+            "round": 1,
+            "seed": 2026111501,
+            "backend": "dynamic",
+            "hint": "65536",
+            "slots": 32,
+            "total_trials": 64,
+            "pack_build_seconds": 240.283,
+            "workspace_prepare_seconds": 0.163,
+            "active_run_seconds": 80.005,
+            "upload_drain_max_seconds": 1.268,
+            "total_seconds": 81.436,
+            "tasks_per_hour": 2829.21,
+            "step_b_median_s": 35.469,
+            "step_c_median_s": 16.885,
+            "step_d_median_s": 21.052,
+            "step_b_p50_ms": 4.836,
+            "step_b_p99_ms": 11.197,
+            "step_c_p50_ms": 3.562,
+            "step_c_p99_ms": 59.517,
+            "step_d_p50_ms": 0.511,
+            "step_d_p99_ms": 351.743,
+            "redis_rpcs_delta": 795964,
+            "s3_gets": 3168,
+            "s3_get_bytes": 2401393578,
+            "s3_puts": 7304,
+            "s3_put_bytes": 147354144,
+            "nvme_shard_read_bytes": 2570223616,
+            "nvme_shard_write_bytes": 3662364672,
+            "nvme_per_node": {
+              "A672": {
+                "read_bytes": 711438336,
+                "write_bytes": 946524160
+              },
+              "A601": {
+                "read_bytes": 567910400,
+                "write_bytes": 928849920
+              },
+              "A635": {
+                "read_bytes": 615256064,
+                "write_bytes": 768307200
+              },
+              "A368": {
+                "read_bytes": 675618816,
+                "write_bytes": 1018683392
+              }
+            },
+            "client_peak_rss_mib": 5600.47,
+            "verification": {
+              "host": "A355",
+              "method": "direct_byte_for_byte_zero_hash",
+              "verified_bytes": 2227699712,
+              "mismatches": 0,
+              "verify_seconds": 18.98,
+              "passed": true
+            },
+            "layout_gates": {
+              "block_size_hint_enable": true,
+              "read_quantum_enable": true
+            },
+            "rustfs_container_env": {
+              "A672": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A601": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A635": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A368": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              }
+            },
+            "rustfs_shard_read_bytes": 2501693092,
+            "diskstats_read_bytes": 2570223616,
+            "diskstats_write_bytes": 3662364672,
+            "collector_physical_read_bytes": 2581995520,
+            "collector_physical_write_bytes": 3663388672,
+            "s3_puts_collector": 7304,
+            "s3_gets_collector": 3168
+          },
+          {
+            "condition": "step3-full-graftfs",
+            "round": 2,
+            "seed": 2026111502,
+            "backend": "dynamic",
+            "hint": "65536",
+            "slots": 32,
+            "total_trials": 64,
+            "pack_build_seconds": 245.226,
+            "workspace_prepare_seconds": 0.165,
+            "active_run_seconds": 78.21,
+            "upload_drain_max_seconds": 1.273,
+            "total_seconds": 79.648,
+            "tasks_per_hour": 2892.71,
+            "step_b_median_s": 33.315,
+            "step_c_median_s": 16.986,
+            "step_d_median_s": 19.165,
+            "step_b_p50_ms": 4.615,
+            "step_b_p99_ms": 11.396,
+            "step_c_p50_ms": 3.08,
+            "step_c_p99_ms": 68.177,
+            "step_d_p50_ms": 0.456,
+            "step_d_p99_ms": 594.936,
+            "redis_rpcs_delta": 797766,
+            "s3_gets": 3822,
+            "s3_get_bytes": 2442164005,
+            "s3_puts": 7301,
+            "s3_put_bytes": 147354132,
+            "nvme_shard_read_bytes": 2543755264,
+            "nvme_shard_write_bytes": 3592306688,
+            "nvme_per_node": {
+              "A672": {
+                "read_bytes": 645931008,
+                "write_bytes": 940670976
+              },
+              "A601": {
+                "read_bytes": 671358976,
+                "write_bytes": 910102528
+              },
+              "A635": {
+                "read_bytes": 653373440,
+                "write_bytes": 776658944
+              },
+              "A368": {
+                "read_bytes": 573091840,
+                "write_bytes": 964874240
+              }
+            },
+            "client_peak_rss_mib": 5601.0,
+            "verification": {
+              "host": "A355",
+              "method": "direct_byte_for_byte_zero_hash",
+              "verified_bytes": 2227699712,
+              "mismatches": 0,
+              "verify_seconds": 18.9,
+              "passed": true
+            },
+            "layout_gates": {
+              "block_size_hint_enable": true,
+              "read_quantum_enable": true
+            },
+            "rustfs_container_env": {
+              "A672": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A601": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A635": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A368": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              }
+            },
+            "rustfs_shard_read_bytes": 2546452195,
+            "diskstats_read_bytes": 2543755264,
+            "diskstats_write_bytes": 3592306688,
+            "collector_physical_read_bytes": 2537701376,
+            "collector_physical_write_bytes": 3629776896,
+            "s3_puts_collector": 7301,
+            "s3_gets_collector": 3822
+          },
+          {
+            "condition": "step3-full-graftfs",
+            "round": 3,
+            "seed": 2026111503,
+            "backend": "dynamic",
+            "hint": "65536",
+            "slots": 32,
+            "total_trials": 64,
+            "pack_build_seconds": 239.79,
+            "workspace_prepare_seconds": 0.168,
+            "active_run_seconds": 78.966,
+            "upload_drain_max_seconds": 1.273,
+            "total_seconds": 80.407,
+            "tasks_per_hour": 2865.42,
+            "step_b_median_s": 33.624,
+            "step_c_median_s": 16.464,
+            "step_d_median_s": 20.492,
+            "step_b_p50_ms": 4.69,
+            "step_b_p99_ms": 11.248,
+            "step_c_p50_ms": 3.577,
+            "step_c_p99_ms": 70.511,
+            "step_d_p50_ms": 0.477,
+            "step_d_p99_ms": 341.323,
+            "redis_rpcs_delta": 796526,
+            "s3_gets": 3203,
+            "s3_get_bytes": 2402300104,
+            "s3_puts": 7296,
+            "s3_put_bytes": 147354112,
+            "nvme_shard_read_bytes": 2569682944,
+            "nvme_shard_write_bytes": 3644690432,
+            "nvme_per_node": {
+              "A672": {
+                "read_bytes": 696569856,
+                "write_bytes": 951562240
+              },
+              "A601": {
+                "read_bytes": 671170560,
+                "write_bytes": 913977344
+              },
+              "A635": {
+                "read_bytes": 628281344,
+                "write_bytes": 758853632
+              },
+              "A368": {
+                "read_bytes": 573661184,
+                "write_bytes": 1020297216
+              }
+            },
+            "client_peak_rss_mib": 5594.93,
+            "verification": {
+              "host": "A355",
+              "method": "direct_byte_for_byte_zero_hash",
+              "verified_bytes": 2227699712,
+              "mismatches": 0,
+              "verify_seconds": 19.1,
+              "passed": true
+            },
+            "layout_gates": {
+              "block_size_hint_enable": true,
+              "read_quantum_enable": true
+            },
+            "rustfs_container_env": {
+              "A672": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A601": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A635": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A368": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "true",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "true",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "true",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "true",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              }
+            },
+            "rustfs_shard_read_bytes": 2502434480,
+            "diskstats_read_bytes": 2569682944,
+            "diskstats_write_bytes": 3644690432,
+            "collector_physical_read_bytes": 2568753152,
+            "collector_physical_write_bytes": 3653492736,
+            "s3_puts_collector": 7296,
+            "s3_gets_collector": 3203
+          }
+        ]
+      }
+    }
+  },
+  "timestamp_utc": "2026-12-06T22:00:49.791882+00:00",
+  "part2_replay_64a_100k": {
+    "protocol": "supp-osdi-020 aligned (64-Agent 100K-file 3-phase E2E replay)",
+    "seeds": [
+      2026111501,
+      2026111502,
+      2026111503
+    ],
+    "arms": {
+      "graftfs-delta-packed-stock-19000": {
+        "label": "Replay 64A Delta+Packed (stock :19000, w/o Layout)",
+        "engine": "brewfs-packed",
+        "rustfs_backend": "official",
+        "hint": "off",
+        "layout_gates": null,
+        "all_verified": true,
+        "stats": {
+          "base_prepare_seconds": {
+            "median": 533.824,
+            "min": 530.062,
+            "max": 535.816,
+            "cv_pct": 0.55,
+            "rounds": [
+              533.824,
+              535.816,
+              530.062
+            ]
+          },
+          "fork_cli_seconds": {
+            "median": 0.546,
+            "min": 0.545,
+            "max": 0.553,
+            "cv_pct": 0.79,
+            "rounds": [
+              0.553,
+              0.546,
+              0.545
+            ]
+          },
+          "workspace_prepare_seconds": {
+            "median": 3.307,
+            "min": 3.259,
+            "max": 3.314,
+            "cv_pct": 0.92,
+            "rounds": [
+              3.314,
+              3.259,
+              3.307
+            ]
+          },
+          "discovery_mean_seconds": {
+            "median": 3.149,
+            "min": 2.628,
+            "max": 3.245,
+            "cv_pct": 10.54,
+            "rounds": [
+              3.245,
+              2.628,
+              3.149
+            ]
+          },
+          "discovery_max_seconds": {
+            "median": 3.906,
+            "min": 3.566,
+            "max": 3.936,
+            "cv_pct": 5.27,
+            "rounds": [
+              3.906,
+              3.566,
+              3.936
+            ]
+          },
+          "replay_fs_mean_seconds": {
+            "median": 537.327,
+            "min": 527.389,
+            "max": 572.848,
+            "cv_pct": 4.45,
+            "rounds": [
+              572.848,
+              537.327,
+              527.389
+            ]
+          },
+          "upload_drain_max_seconds": {
+            "median": 0.212,
+            "min": 0.211,
+            "max": 0.218,
+            "cv_pct": 1.89,
+            "rounds": [
+              0.212,
+              0.211,
+              0.218
+            ]
+          },
+          "e2e_fs_active_seconds": {
+            "median": 543.425,
+            "min": 534.063,
+            "max": 579.619,
+            "cv_pct": 4.43,
+            "rounds": [
+              579.619,
+              543.425,
+              534.063
+            ]
+          },
+          "e2e_fs_active_tph": {
+            "median": 423.978,
+            "min": 397.503,
+            "max": 431.41,
+            "cv_pct": 4.2,
+            "rounds": [
+              397.503,
+              423.978,
+              431.41
+            ]
+          },
+          "e2e_wall_seconds": {
+            "median": 1649.751,
+            "min": 1640.092,
+            "max": 1695.969,
+            "cv_pct": 1.81,
+            "rounds": [
+              1695.969,
+              1640.092,
+              1649.751
+            ]
+          },
+          "e2e_wall_tph": {
+            "median": 139.657,
+            "min": 135.852,
+            "max": 140.48,
+            "cv_pct": 1.77,
+            "rounds": [
+              135.852,
+              140.48,
+              139.657
+            ]
+          },
+          "redis_total_commands": {
+            "median": 31722365.0,
+            "min": 31722099.0,
+            "max": 31835144.0,
+            "cv_pct": 0.21,
+            "rounds": [
+              31835144.0,
+              31722365.0,
+              31722099.0
+            ]
+          },
+          "redis_p2_commands": {
+            "median": 10500.0,
+            "min": 10500.0,
+            "max": 10500.0,
+            "cv_pct": 0.0,
+            "rounds": [
+              10500.0,
+              10500.0,
+              10500.0
+            ]
+          },
+          "s3_gets": {
+            "median": 11545.0,
+            "min": 11509.0,
+            "max": 11574.0,
+            "cv_pct": 0.28,
+            "rounds": [
+              11574.0,
+              11545.0,
+              11509.0
+            ]
+          },
+          "s3_puts": {
+            "median": 198467.0,
+            "min": 198320.0,
+            "max": 198745.0,
+            "cv_pct": 0.11,
+            "rounds": [
+              198745.0,
+              198467.0,
+              198320.0
+            ]
+          },
+          "s3_get_bytes": {
+            "median": 1797056546.0,
+            "min": 1788381344.0,
+            "max": 1797853842.0,
+            "cv_pct": 0.29,
+            "rounds": [
+              1797853842.0,
+              1797056546.0,
+              1788381344.0
+            ]
+          },
+          "s3_put_bytes": {
+            "median": 5228309900.0,
+            "min": 5228309312.0,
+            "max": 5228311012.0,
+            "cv_pct": 0.0,
+            "rounds": [
+              5228311012.0,
+              5228309900.0,
+              5228309312.0
+            ]
+          },
+          "rustfs_shard_read_bytes": {
+            "median": 2023198147.0,
+            "min": 2015285715.0,
+            "max": 2049389180.0,
+            "cv_pct": 0.88,
+            "rounds": [
+              2023198147.0,
+              2049389180.0,
+              2015285715.0
+            ]
+          },
+          "backend_physical_read_bytes": {
+            "median": 31853342720.0,
+            "min": 31675789312.0,
+            "max": 32190500864.0,
+            "cv_pct": 0.82,
+            "rounds": [
+              31675789312.0,
+              32190500864.0,
+              31853342720.0
+            ]
+          },
+          "backend_physical_write_bytes": {
+            "median": 111293435904.0,
+            "min": 108459663360.0,
+            "max": 116191465472.0,
+            "cv_pct": 3.51,
+            "rounds": [
+              116191465472.0,
+              111293435904.0,
+              108459663360.0
+            ]
+          },
+          "pack_build_seconds": {
+            "median": 533.823,
+            "min": 530.061,
+            "max": 535.815,
+            "cv_pct": 0.55,
+            "rounds": [
+              533.823,
+              535.815,
+              530.061
+            ]
+          }
+        },
+        "rounds": [
+          {
+            "group_id": "graftfs-delta-packed-stock-19000",
+            "label": "Replay 64A Delta+Packed (stock :19000, w/o Layout)",
+            "engine": "brewfs-packed",
+            "rustfs_backend": "official",
+            "round": 1,
+            "seed": 2026111501,
+            "agents": 64,
+            "timestamp_utc": "2026-12-06T17:50:41.897437+00:00",
+            "base_prepare_seconds": 533.824,
+            "pack_build_seconds": 533.8234,
+            "fork_cli_seconds": 0.552696,
+            "workspace_prepare_seconds": 3.314357,
+            "discovery_mean_seconds": 3.245066,
+            "discovery_max_seconds": 3.905593,
+            "discovery_p95_seconds": 3.728854,
+            "discovery_wall_seconds": 4.404182,
+            "replay_app_done_seconds": 1688.537704,
+            "replay_remote_ready_seconds": 1689.87097,
+            "replay_fs_mean_seconds": 572.847801,
+            "replay_active_mean_seconds": 600.523771,
+            "app_done_seconds": 1692.443297,
+            "upload_drain_max_seconds": 0.211577,
+            "upload_drain_mean_seconds": 0.017707,
+            "e2e_fs_active_seconds": 579.618801,
+            "e2e_fs_active_tph": 397.503,
+            "e2e_wall_seconds": 1695.969231,
+            "e2e_wall_tph": 135.852,
+            "phase_deltas": {
+              "phase1_setup": {
+                "redis_commands_delta": 68582,
+                "rustfs_s3_get_requests": 643,
+                "s3_get_bytes": 67177847,
+                "s3_put_bytes": 0,
+                "rustfs_shard_read_bytes": 47828144,
+                "backend_physical_read_bytes": 960851968,
+                "backend_physical_write_bytes": 101421056,
+                "rustfs_s3_put_requests": 0
+              },
+              "phase2_discovery": {
+                "redis_commands_delta": 10500,
+                "rustfs_s3_get_requests": 6776,
+                "s3_get_bytes": 408016185,
+                "s3_put_bytes": 0,
+                "rustfs_shard_read_bytes": 405268464,
+                "backend_physical_read_bytes": 152698880,
+                "backend_physical_write_bytes": 664264704,
+                "rustfs_s3_put_requests": 0
+              },
+              "phase3_replay": {
+                "redis_commands_delta": 31756062,
+                "rustfs_s3_get_requests": 4155,
+                "s3_get_bytes": 1322659810,
+                "s3_put_bytes": 5228311012,
+                "rustfs_shard_read_bytes": 1570101539,
+                "backend_physical_read_bytes": 30562238464,
+                "backend_physical_write_bytes": 115425779712,
+                "rustfs_s3_put_requests": 198745
+              },
+              "total": {
+                "redis_commands_delta": 31835144,
+                "rustfs_s3_get_requests": 11574,
+                "s3_get_bytes": 1797853842,
+                "s3_put_bytes": 5228311012,
+                "rustfs_shard_read_bytes": 2023198147,
+                "backend_physical_read_bytes": 31675789312,
+                "backend_physical_write_bytes": 116191465472,
+                "rustfs_s3_put_requests": 198745
+              }
+            },
+            "verify_a355": {
+              "passed": true,
+              "workspaces_verified": 64,
+              "trace_mismatches": 0,
+              "bg_files_checked": 3200,
+              "bg_mismatches": 0,
+              "verify_wall_seconds": 196.491,
+              "hash_free": true
+            },
+            "verified": true,
+            "layout_gates": null,
+            "rustfs_container_env": {
+              "backend": "official-1.0.5 (:19000/:19464)"
+            },
+            "base_bucket_layout": {
+              "key": "packed-snapshot-fixture/indexes/6/6e1dc8b368b574c0f2aae1aa9fcb82105c1f42bfe0b5ec53a1b95d4656eb3468",
+              "ec_m": 2,
+              "ec_n": 2,
+              "actual_B": 1048576,
+              "actual_q": 524288,
+              "raw_quantum_meta": null,
+              "logical_size": 266111,
+              "hint_meta": null,
+              "shard_sizes_by_host": {
+                "A672": [
+                  133088
+                ],
+                "A601": [
+                  474595
+                ],
+                "A635": [],
+                "A368": []
+              }
+            },
+            "diskstats_full_round_bytes": {
+              "total_read_bytes": 33935110144,
+              "total_write_bytes": 123613790208,
+              "per_node": {
+                "A672": {
+                  "read_bytes": 9924116480,
+                  "write_bytes": 32095588352
+                },
+                "A601": {
+                  "read_bytes": 6850646016,
+                  "write_bytes": 33891401728
+                },
+                "A635": {
+                  "read_bytes": 6909796352,
+                  "write_bytes": 25638604800
+                },
+                "A368": {
+                  "read_bytes": 10250551296,
+                  "write_bytes": 31988195328
+                }
+              }
+            }
+          },
+          {
+            "group_id": "graftfs-delta-packed-stock-19000",
+            "label": "Replay 64A Delta+Packed (stock :19000, w/o Layout)",
+            "engine": "brewfs-packed",
+            "rustfs_backend": "official",
+            "round": 2,
+            "seed": 2026111502,
+            "agents": 64,
+            "timestamp_utc": "2026-12-06T18:31:48.773527+00:00",
+            "base_prepare_seconds": 535.816,
+            "pack_build_seconds": 535.8154,
+            "fork_cli_seconds": 0.545718,
+            "workspace_prepare_seconds": 3.258615,
+            "discovery_mean_seconds": 2.628072,
+            "discovery_max_seconds": 3.565781,
+            "discovery_p95_seconds": 3.380232,
+            "discovery_wall_seconds": 4.048575,
+            "replay_app_done_seconds": 1633.056518,
+            "replay_remote_ready_seconds": 1634.39197,
+            "replay_fs_mean_seconds": 537.327216,
+            "replay_active_mean_seconds": 564.018967,
+            "app_done_seconds": 1636.622299,
+            "upload_drain_max_seconds": 0.210818,
+            "upload_drain_mean_seconds": 0.014305,
+            "e2e_fs_active_seconds": 543.424721,
+            "e2e_fs_active_tph": 423.978,
+            "e2e_wall_seconds": 1640.091732,
+            "e2e_wall_tph": 140.48,
+            "phase_deltas": {
+              "phase1_setup": {
+                "redis_commands_delta": 68582,
+                "rustfs_s3_get_requests": 643,
+                "s3_get_bytes": 67177847,
+                "s3_put_bytes": 0,
+                "rustfs_shard_read_bytes": 49823612,
+                "backend_physical_read_bytes": 960675840,
+                "backend_physical_write_bytes": 106102784,
+                "rustfs_s3_put_requests": 0
+              },
+              "phase2_discovery": {
+                "redis_commands_delta": 10500,
+                "rustfs_s3_get_requests": 6757,
+                "s3_get_bytes": 407949650,
+                "s3_put_bytes": 0,
+                "rustfs_shard_read_bytes": 403406008,
+                "backend_physical_read_bytes": 153993216,
+                "backend_physical_write_bytes": 670318592,
+                "rustfs_s3_put_requests": 0
+              },
+              "phase3_replay": {
+                "redis_commands_delta": 31643283,
+                "rustfs_s3_get_requests": 4145,
+                "s3_get_bytes": 1321929049,
+                "s3_put_bytes": 5228309900,
+                "rustfs_shard_read_bytes": 1596159560,
+                "backend_physical_read_bytes": 31075831808,
+                "backend_physical_write_bytes": 110517014528,
+                "rustfs_s3_put_requests": 198467
+              },
+              "total": {
+                "redis_commands_delta": 31722365,
+                "rustfs_s3_get_requests": 11545,
+                "s3_get_bytes": 1797056546,
+                "s3_put_bytes": 5228309900,
+                "rustfs_shard_read_bytes": 2049389180,
+                "backend_physical_read_bytes": 32190500864,
+                "backend_physical_write_bytes": 111293435904,
+                "rustfs_s3_put_requests": 198467
+              }
+            },
+            "verify_a355": {
+              "passed": true,
+              "workspaces_verified": 64,
+              "trace_mismatches": 0,
+              "bg_files_checked": 3200,
+              "bg_mismatches": 0,
+              "verify_wall_seconds": 206.882,
+              "hash_free": true
+            },
+            "verified": true,
+            "layout_gates": null,
+            "rustfs_container_env": {
+              "backend": "official-1.0.5 (:19000/:19464)"
+            },
+            "base_bucket_layout": {
+              "key": "packed-snapshot-fixture/indexes/6/0157d19cca0726c36ab3a545a6035ea59fbe92ff3a4dbfdd4465fa5e310de1fb",
+              "ec_m": 2,
+              "ec_n": 2,
+              "actual_B": 1048576,
+              "actual_q": 524288,
+              "raw_quantum_meta": null,
+              "logical_size": 266111,
+              "hint_meta": null,
+              "shard_sizes_by_host": {
+                "A672": [
+                  133088
+                ],
+                "A601": [
+                  474595
+                ],
+                "A635": [],
+                "A368": []
+              }
+            },
+            "diskstats_full_round_bytes": {
+              "total_read_bytes": 33627537408,
+              "total_write_bytes": 119143075840,
+              "per_node": {
+                "A672": {
+                  "read_bytes": 10195628032,
+                  "write_bytes": 31399243776
+                },
+                "A601": {
+                  "read_bytes": 6753787904,
+                  "write_bytes": 32650461184
+                },
+                "A635": {
+                  "read_bytes": 6626615296,
+                  "write_bytes": 24918478848
+                },
+                "A368": {
+                  "read_bytes": 10051506176,
+                  "write_bytes": 30174892032
+                }
+              }
+            }
+          },
+          {
+            "group_id": "graftfs-delta-packed-stock-19000",
+            "label": "Replay 64A Delta+Packed (stock :19000, w/o Layout)",
+            "engine": "brewfs-packed",
+            "rustfs_backend": "official",
+            "round": 3,
+            "seed": 2026111503,
+            "agents": 64,
+            "timestamp_utc": "2026-12-06T19:13:07.010914+00:00",
+            "base_prepare_seconds": 530.0615,
+            "pack_build_seconds": 530.0609,
+            "fork_cli_seconds": 0.544853,
+            "workspace_prepare_seconds": 3.307181,
+            "discovery_mean_seconds": 3.148912,
+            "discovery_max_seconds": 3.936485,
+            "discovery_p95_seconds": 3.661718,
+            "discovery_wall_seconds": 4.426493,
+            "replay_app_done_seconds": 1642.289123,
+            "replay_remote_ready_seconds": 1643.624031,
+            "replay_fs_mean_seconds": 527.388851,
+            "replay_active_mean_seconds": 554.420697,
+            "app_done_seconds": 1646.225608,
+            "upload_drain_max_seconds": 0.218103,
+            "upload_drain_mean_seconds": 0.021247,
+            "e2e_fs_active_seconds": 534.063047,
+            "e2e_fs_active_tph": 431.41,
+            "e2e_wall_seconds": 1649.750892,
+            "e2e_wall_tph": 139.657,
+            "phase_deltas": {
+              "phase1_setup": {
+                "redis_commands_delta": 68581,
+                "rustfs_s3_get_requests": 643,
+                "s3_get_bytes": 67177847,
+                "s3_put_bytes": 0,
+                "rustfs_shard_read_bytes": 51819584,
+                "backend_physical_read_bytes": 958730240,
+                "backend_physical_write_bytes": 101625856,
+                "rustfs_s3_put_requests": 0
+              },
+              "phase2_discovery": {
+                "redis_commands_delta": 10500,
+                "rustfs_s3_get_requests": 6718,
+                "s3_get_bytes": 399115054,
+                "s3_put_bytes": 0,
+                "rustfs_shard_read_bytes": 392894632,
+                "backend_physical_read_bytes": 156684288,
+                "backend_physical_write_bytes": 658677760,
+                "rustfs_s3_put_requests": 0
+              },
+              "phase3_replay": {
+                "redis_commands_delta": 31643018,
+                "rustfs_s3_get_requests": 4148,
+                "s3_get_bytes": 1322088443,
+                "s3_put_bytes": 5228309312,
+                "rustfs_shard_read_bytes": 1570571499,
+                "backend_physical_read_bytes": 30737928192,
+                "backend_physical_write_bytes": 107699359744,
+                "rustfs_s3_put_requests": 198320
+              },
+              "total": {
+                "redis_commands_delta": 31722099,
+                "rustfs_s3_get_requests": 11509,
+                "s3_get_bytes": 1788381344,
+                "s3_put_bytes": 5228309312,
+                "rustfs_shard_read_bytes": 2015285715,
+                "backend_physical_read_bytes": 31853342720,
+                "backend_physical_write_bytes": 108459663360,
+                "rustfs_s3_put_requests": 198320
+              }
+            },
+            "verify_a355": {
+              "passed": true,
+              "workspaces_verified": 64,
+              "trace_mismatches": 0,
+              "bg_files_checked": 3200,
+              "bg_mismatches": 0,
+              "verify_wall_seconds": 214.092,
+              "hash_free": true
+            },
+            "verified": true,
+            "layout_gates": null,
+            "rustfs_container_env": {
+              "backend": "official-1.0.5 (:19000/:19464)"
+            },
+            "base_bucket_layout": {
+              "key": "packed-snapshot-fixture/indexes/6/0157d19cca0726c36ab3a545a6035ea59fbe92ff3a4dbfdd4465fa5e310de1fb",
+              "ec_m": 2,
+              "ec_n": 2,
+              "actual_B": 1048576,
+              "actual_q": 524288,
+              "raw_quantum_meta": null,
+              "logical_size": 266111,
+              "hint_meta": null,
+              "shard_sizes_by_host": {
+                "A672": [
+                  133088
+                ],
+                "A601": [
+                  474595
+                ],
+                "A635": [],
+                "A368": []
+              }
+            },
+            "diskstats_full_round_bytes": {
+              "total_read_bytes": 33307668480,
+              "total_write_bytes": 117328162816,
+              "per_node": {
+                "A672": {
+                  "read_bytes": 9914580992,
+                  "write_bytes": 30426804224
+                },
+                "A601": {
+                  "read_bytes": 6620102656,
+                  "write_bytes": 32260939776
+                },
+                "A635": {
+                  "read_bytes": 6685233152,
+                  "write_bytes": 24410968064
+                },
+                "A368": {
+                  "read_bytes": 10087751680,
+                  "write_bytes": 30229450752
+                }
+              }
+            }
+          }
+        ]
+      },
+      "graftfs-delta-sync1m-9000": {
+        "label": "Replay 64A Delta + Sync1M (:9000 sync engine, hints OFF)",
+        "engine": "brewfs-native-overlay",
+        "rustfs_backend": "dynamic",
+        "hint": "off",
+        "layout_gates": [
+          false,
+          false
+        ],
+        "all_verified": true,
+        "stats": {
+          "base_prepare_seconds": {
+            "median": 789.132,
+            "min": 782.591,
+            "max": 798.9,
+            "cv_pct": 1.04,
+            "rounds": [
+              798.9,
+              789.132,
+              782.591
+            ]
+          },
+          "fork_cli_seconds": {
+            "median": 0.358,
+            "min": 0.287,
+            "max": 0.43,
+            "cv_pct": 19.87,
+            "rounds": [
+              0.358,
+              0.43,
+              0.287
+            ]
+          },
+          "workspace_prepare_seconds": {
+            "median": 2.971,
+            "min": 2.867,
+            "max": 2.983,
+            "cv_pct": 2.16,
+            "rounds": [
+              2.983,
+              2.971,
+              2.867
+            ]
+          },
+          "discovery_mean_seconds": {
+            "median": 17.101,
+            "min": 16.66,
+            "max": 17.275,
+            "cv_pct": 1.85,
+            "rounds": [
+              17.101,
+              17.275,
+              16.66
+            ]
+          },
+          "discovery_max_seconds": {
+            "median": 17.481,
+            "min": 17.008,
+            "max": 17.678,
+            "cv_pct": 1.97,
+            "rounds": [
+              17.481,
+              17.678,
+              17.008
+            ]
+          },
+          "replay_fs_mean_seconds": {
+            "median": 457.523,
+            "min": 444.47,
+            "max": 466.569,
+            "cv_pct": 2.43,
+            "rounds": [
+              457.523,
+              444.47,
+              466.569
+            ]
+          },
+          "upload_drain_max_seconds": {
+            "median": 0.212,
+            "min": 0.211,
+            "max": 0.213,
+            "cv_pct": 0.35,
+            "rounds": [
+              0.212,
+              0.213,
+              0.211
+            ]
+          },
+          "e2e_fs_active_seconds": {
+            "median": 477.819,
+            "min": 464.928,
+            "max": 486.307,
+            "cv_pct": 2.25,
+            "rounds": [
+              477.819,
+              464.928,
+              486.307
+            ]
+          },
+          "e2e_fs_active_tph": {
+            "median": 482.191,
+            "min": 473.775,
+            "max": 495.56,
+            "cv_pct": 2.28,
+            "rounds": [
+              482.191,
+              495.56,
+              473.775
+            ]
+          },
+          "e2e_wall_seconds": {
+            "median": 1605.992,
+            "min": 1587.264,
+            "max": 1656.062,
+            "cv_pct": 2.21,
+            "rounds": [
+              1605.992,
+              1587.264,
+              1656.062
+            ]
+          },
+          "e2e_wall_tph": {
+            "median": 143.463,
+            "min": 139.125,
+            "max": 145.155,
+            "cv_pct": 2.17,
+            "rounds": [
+              143.463,
+              145.155,
+              139.125
+            ]
+          },
+          "redis_total_commands": {
+            "median": 53619927.0,
+            "min": 53532443.0,
+            "max": 53633952.0,
+            "cv_pct": 0.1,
+            "rounds": [
+              53633952.0,
+              53532443.0,
+              53619927.0
+            ]
+          },
+          "redis_p2_commands": {
+            "median": 5858975.0,
+            "min": 5850989.0,
+            "max": 5858994.0,
+            "cv_pct": 0.08,
+            "rounds": [
+              5858975.0,
+              5858994.0,
+              5850989.0
+            ]
+          },
+          "s3_gets": {
+            "median": 48737.0,
+            "min": 48715.0,
+            "max": 48762.0,
+            "cv_pct": 0.05,
+            "rounds": [
+              48737.0,
+              48762.0,
+              48715.0
+            ]
+          },
+          "s3_puts": {
+            "median": 196782.0,
+            "min": 196746.0,
+            "max": 197147.0,
+            "cv_pct": 0.11,
+            "rounds": [
+              197147.0,
+              196746.0,
+              196782.0
+            ]
+          },
+          "s3_get_bytes": {
+            "median": 3510776036.0,
+            "min": 3507937214.0,
+            "max": 3513748304.0,
+            "cv_pct": 0.08,
+            "rounds": [
+              3513748304.0,
+              3510776036.0,
+              3507937214.0
+            ]
+          },
+          "s3_put_bytes": {
+            "median": 5228302833.0,
+            "min": 5226940260.0,
+            "max": 5228304620.0,
+            "cv_pct": 0.02,
+            "rounds": [
+              5228304620.0,
+              5226940260.0,
+              5228302833.0
+            ]
+          },
+          "rustfs_shard_read_bytes": {
+            "median": 5689097055.0,
+            "min": 5617698769.0,
+            "max": 5727945554.0,
+            "cv_pct": 0.98,
+            "rounds": [
+              5689097055.0,
+              5617698769.0,
+              5727945554.0
+            ]
+          },
+          "backend_physical_read_bytes": {
+            "median": 32267177984.0,
+            "min": 30987259904.0,
+            "max": 32335417344.0,
+            "cv_pct": 2.35,
+            "rounds": [
+              32267177984.0,
+              30987259904.0,
+              32335417344.0
+            ]
+          },
+          "backend_physical_write_bytes": {
+            "median": 125000380416.0,
+            "min": 122607239168.0,
+            "max": 129548939264.0,
+            "cv_pct": 2.82,
+            "rounds": [
+              129548939264.0,
+              122607239168.0,
+              125000380416.0
+            ]
+          }
+        },
+        "rounds": [
+          {
+            "group_id": "graftfs-delta-sync1m-9000",
+            "label": "Replay 64A Delta + Sync1M (:9000 sync engine, hints OFF)",
+            "engine": "brewfs-native-overlay",
+            "rustfs_backend": "dynamic",
+            "round": 1,
+            "seed": 2026111501,
+            "agents": 64,
+            "timestamp_utc": "2026-12-06T19:57:50.258678+00:00",
+            "base_prepare_seconds": 798.8996,
+            "pack_build_seconds": null,
+            "fork_cli_seconds": 0.357947,
+            "workspace_prepare_seconds": 2.983431,
+            "discovery_mean_seconds": 17.100982,
+            "discovery_max_seconds": 17.480509,
+            "discovery_p95_seconds": 17.471275,
+            "discovery_wall_seconds": 17.829891,
+            "replay_app_done_seconds": 1585.31612,
+            "replay_remote_ready_seconds": 1586.650738,
+            "replay_fs_mean_seconds": 457.5229,
+            "replay_active_mean_seconds": 485.218627,
+            "app_done_seconds": 1602.796629,
+            "upload_drain_max_seconds": 0.211568,
+            "upload_drain_mean_seconds": 0.02453,
+            "e2e_fs_active_seconds": 477.818881,
+            "e2e_fs_active_tph": 482.191,
+            "e2e_wall_seconds": 1605.991628,
+            "e2e_wall_tph": 143.463,
+            "phase_deltas": {
+              "phase1_setup": {
+                "redis_commands_delta": 39145,
+                "rustfs_s3_get_requests": 0,
+                "s3_get_bytes": 0,
+                "s3_put_bytes": 0,
+                "rustfs_shard_read_bytes": 2097152,
+                "backend_physical_read_bytes": 957947904,
+                "backend_physical_write_bytes": 42938368,
+                "rustfs_s3_put_requests": 0
+              },
+              "phase2_discovery": {
+                "redis_commands_delta": 5858975,
+                "rustfs_s3_get_requests": 25600,
+                "s3_get_bytes": 104960000,
+                "s3_put_bytes": 0,
+                "rustfs_shard_read_bytes": 56674304,
+                "backend_physical_read_bytes": 957706240,
+                "backend_physical_write_bytes": 351338496,
+                "rustfs_s3_put_requests": 0
+              },
+              "phase3_replay": {
+                "redis_commands_delta": 47735832,
+                "rustfs_s3_get_requests": 23137,
+                "s3_get_bytes": 3408788304,
+                "s3_put_bytes": 5228304620,
+                "rustfs_shard_read_bytes": 5630325599,
+                "backend_physical_read_bytes": 30351523840,
+                "backend_physical_write_bytes": 129154662400,
+                "rustfs_s3_put_requests": 197147
+              },
+              "total": {
+                "redis_commands_delta": 53633952,
+                "rustfs_s3_get_requests": 48737,
+                "s3_get_bytes": 3513748304,
+                "s3_put_bytes": 5228304620,
+                "rustfs_shard_read_bytes": 5689097055,
+                "backend_physical_read_bytes": 32267177984,
+                "backend_physical_write_bytes": 129548939264,
+                "rustfs_s3_put_requests": 197147
+              }
+            },
+            "verify_a355": {
+              "passed": true,
+              "workspaces_verified": 64,
+              "trace_mismatches": 0,
+              "bg_files_checked": 3200,
+              "bg_mismatches": 0,
+              "verify_wall_seconds": 186.237,
+              "hash_free": true
+            },
+            "verified": true,
+            "layout_gates": {
+              "block_size_hint_enable": false,
+              "read_quantum_enable": false
+            },
+            "rustfs_container_env": {
+              "A672": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A601": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A635": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A368": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              }
+            },
+            "base_bucket_layout": {
+              "key": "chunks-v2/25476/0",
+              "ec_m": 2,
+              "ec_n": 2,
+              "actual_B": 1048576,
+              "actual_q": 524288,
+              "raw_quantum_meta": null,
+              "logical_size": 4100,
+              "hint_meta": null,
+              "shard_sizes_by_host": {
+                "A672": [],
+                "A601": [],
+                "A635": [],
+                "A368": []
+              }
+            },
+            "diskstats_full_round_bytes": {
+              "total_read_bytes": 33952714752,
+              "total_write_bytes": 186376179712,
+              "per_node": {
+                "A672": {
+                  "read_bytes": 7537258496,
+                  "write_bytes": 45252063232
+                },
+                "A601": {
+                  "read_bytes": 7860109312,
+                  "write_bytes": 49369788416
+                },
+                "A635": {
+                  "read_bytes": 7720202240,
+                  "write_bytes": 42640474112
+                },
+                "A368": {
+                  "read_bytes": 10835144704,
+                  "write_bytes": 49113853952
+                }
+              }
+            }
+          },
+          {
+            "group_id": "graftfs-delta-sync1m-9000",
+            "label": "Replay 64A Delta + Sync1M (:9000 sync engine, hints OFF)",
+            "engine": "brewfs-native-overlay",
+            "rustfs_backend": "dynamic",
+            "round": 2,
+            "seed": 2026111502,
+            "agents": 64,
+            "timestamp_utc": "2026-12-06T20:42:28.044066+00:00",
+            "base_prepare_seconds": 789.1316,
+            "pack_build_seconds": null,
+            "fork_cli_seconds": 0.429584,
+            "workspace_prepare_seconds": 2.970912,
+            "discovery_mean_seconds": 17.274509,
+            "discovery_max_seconds": 17.678053,
+            "discovery_p95_seconds": 17.676476,
+            "discovery_wall_seconds": 18.03511,
+            "replay_app_done_seconds": 1566.402703,
+            "replay_remote_ready_seconds": 1567.738512,
+            "replay_fs_mean_seconds": 444.470103,
+            "replay_active_mean_seconds": 470.995581,
+            "app_done_seconds": 1584.080756,
+            "upload_drain_max_seconds": 0.2128,
+            "upload_drain_mean_seconds": 0.014723,
+            "e2e_fs_active_seconds": 464.928324,
+            "e2e_fs_active_tph": 495.56,
+            "e2e_wall_seconds": 1587.264468,
+            "e2e_wall_tph": 145.155,
+            "phase_deltas": {
+              "phase1_setup": {
+                "redis_commands_delta": 40061,
+                "rustfs_s3_get_requests": 0,
+                "s3_get_bytes": 0,
+                "s3_put_bytes": 0,
+                "rustfs_shard_read_bytes": 2097152,
+                "backend_physical_read_bytes": 961241088,
+                "backend_physical_write_bytes": 32858112,
+                "rustfs_s3_put_requests": 0
+              },
+              "phase2_discovery": {
+                "redis_commands_delta": 5858994,
+                "rustfs_s3_get_requests": 25600,
+                "s3_get_bytes": 104960000,
+                "s3_put_bytes": 0,
+                "rustfs_shard_read_bytes": 56674304,
+                "backend_physical_read_bytes": 958181376,
+                "backend_physical_write_bytes": 330416128,
+                "rustfs_s3_put_requests": 0
+              },
+              "phase3_replay": {
+                "redis_commands_delta": 47633388,
+                "rustfs_s3_get_requests": 23162,
+                "s3_get_bytes": 3405816036,
+                "s3_put_bytes": 5226940260,
+                "rustfs_shard_read_bytes": 5558927313,
+                "backend_physical_read_bytes": 29067837440,
+                "backend_physical_write_bytes": 122243964928,
+                "rustfs_s3_put_requests": 196746
+              },
+              "total": {
+                "redis_commands_delta": 53532443,
+                "rustfs_s3_get_requests": 48762,
+                "s3_get_bytes": 3510776036,
+                "s3_put_bytes": 5226940260,
+                "rustfs_shard_read_bytes": 5617698769,
+                "backend_physical_read_bytes": 30987259904,
+                "backend_physical_write_bytes": 122607239168,
+                "rustfs_s3_put_requests": 196746
+              }
+            },
+            "verify_a355": {
+              "passed": true,
+              "workspaces_verified": 64,
+              "trace_mismatches": 0,
+              "bg_files_checked": 3200,
+              "bg_mismatches": 0,
+              "verify_wall_seconds": 198.939,
+              "hash_free": true
+            },
+            "verified": true,
+            "layout_gates": {
+              "block_size_hint_enable": false,
+              "read_quantum_enable": false
+            },
+            "rustfs_container_env": {
+              "A672": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A601": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A635": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A368": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              }
+            },
+            "base_bucket_layout": {
+              "key": "chunks-v2/25476/0",
+              "ec_m": 2,
+              "ec_n": 2,
+              "actual_B": 1048576,
+              "actual_q": 524288,
+              "raw_quantum_meta": null,
+              "logical_size": 4100,
+              "hint_meta": null,
+              "shard_sizes_by_host": {
+                "A672": [],
+                "A601": [],
+                "A635": [],
+                "A368": []
+              }
+            },
+            "diskstats_full_round_bytes": {
+              "total_read_bytes": 33925914624,
+              "total_write_bytes": 183421509632,
+              "per_node": {
+                "A672": {
+                  "read_bytes": 7549964288,
+                  "write_bytes": 45168308224
+                },
+                "A601": {
+                  "read_bytes": 7474442240,
+                  "write_bytes": 46687428608
+                },
+                "A635": {
+                  "read_bytes": 7876816896,
+                  "write_bytes": 43645063168
+                },
+                "A368": {
+                  "read_bytes": 11024691200,
+                  "write_bytes": 47920709632
+                }
+              }
+            }
+          },
+          {
+            "group_id": "graftfs-delta-sync1m-9000",
+            "label": "Replay 64A Delta + Sync1M (:9000 sync engine, hints OFF)",
+            "engine": "brewfs-native-overlay",
+            "rustfs_backend": "dynamic",
+            "round": 3,
+            "seed": 2026111503,
+            "agents": 64,
+            "timestamp_utc": "2026-12-06T21:28:14.671171+00:00",
+            "base_prepare_seconds": 782.591,
+            "pack_build_seconds": null,
+            "fork_cli_seconds": 0.287358,
+            "workspace_prepare_seconds": 2.866681,
+            "discovery_mean_seconds": 16.659536,
+            "discovery_max_seconds": 17.007745,
+            "discovery_p95_seconds": 17.00414,
+            "discovery_wall_seconds": 17.365074,
+            "replay_app_done_seconds": 1635.97646,
+            "replay_remote_ready_seconds": 1637.326747,
+            "replay_fs_mean_seconds": 466.569039,
+            "replay_active_mean_seconds": 493.305473,
+            "app_done_seconds": 1652.984205,
+            "upload_drain_max_seconds": 0.211479,
+            "upload_drain_mean_seconds": 0.014497,
+            "e2e_fs_active_seconds": 486.306735,
+            "e2e_fs_active_tph": 473.775,
+            "e2e_wall_seconds": 1656.062365,
+            "e2e_wall_tph": 139.125,
+            "phase_deltas": {
+              "phase1_setup": {
+                "redis_commands_delta": 35481,
+                "rustfs_s3_get_requests": 0,
+                "s3_get_bytes": 0,
+                "s3_put_bytes": 0,
+                "rustfs_shard_read_bytes": 2097152,
+                "backend_physical_read_bytes": 960479232,
+                "backend_physical_write_bytes": 34148352,
+                "rustfs_s3_put_requests": 0
+              },
+              "phase2_discovery": {
+                "redis_commands_delta": 5850989,
+                "rustfs_s3_get_requests": 25600,
+                "s3_get_bytes": 104960000,
+                "s3_put_bytes": 0,
+                "rustfs_shard_read_bytes": 57722880,
+                "backend_physical_read_bytes": 969531392,
+                "backend_physical_write_bytes": 322781184,
+                "rustfs_s3_put_requests": 0
+              },
+              "phase3_replay": {
+                "redis_commands_delta": 47733457,
+                "rustfs_s3_get_requests": 23115,
+                "s3_get_bytes": 3402977214,
+                "s3_put_bytes": 5228302833,
+                "rustfs_shard_read_bytes": 5668125522,
+                "backend_physical_read_bytes": 30405406720,
+                "backend_physical_write_bytes": 124643450880,
+                "rustfs_s3_put_requests": 196782
+              },
+              "total": {
+                "redis_commands_delta": 53619927,
+                "rustfs_s3_get_requests": 48715,
+                "s3_get_bytes": 3507937214,
+                "s3_put_bytes": 5228302833,
+                "rustfs_shard_read_bytes": 5727945554,
+                "backend_physical_read_bytes": 32335417344,
+                "backend_physical_write_bytes": 125000380416,
+                "rustfs_s3_put_requests": 196782
+              }
+            },
+            "verify_a355": {
+              "passed": true,
+              "workspaces_verified": 64,
+              "trace_mismatches": 0,
+              "bg_files_checked": 3200,
+              "bg_mismatches": 0,
+              "verify_wall_seconds": 206.903,
+              "hash_free": true
+            },
+            "verified": true,
+            "layout_gates": {
+              "block_size_hint_enable": false,
+              "read_quantum_enable": false
+            },
+            "rustfs_container_env": {
+              "A672": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A601": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A635": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              },
+              "A368": {
+                "RUSTFS_EC_BLOCK_SIZE_HINT_ENABLE": "false",
+                "RUSTFS_EC_BLOCK_SIZE_HINT_FLEET_CONFIRMED": "false",
+                "RUSTFS_EC_READ_QUANTUM_ENABLE": "false",
+                "RUSTFS_EC_READ_QUANTUM_FLEET_CONFIRMED": "false",
+                "RUSTFS_DISK_FSYNC_WORKERS": "8",
+                "RUSTFS_DISK_FOREGROUND_WORKERS": "8"
+              }
+            },
+            "base_bucket_layout": {
+              "key": "chunks-v2/25476/0",
+              "ec_m": 2,
+              "ec_n": 2,
+              "actual_B": 1048576,
+              "actual_q": 524288,
+              "raw_quantum_meta": null,
+              "logical_size": 4100,
+              "hint_meta": null,
+              "shard_sizes_by_host": {
+                "A672": [],
+                "A601": [],
+                "A635": [],
+                "A368": []
+              }
+            },
+            "diskstats_full_round_bytes": {
+              "total_read_bytes": 34558959616,
+              "total_write_bytes": 184100630528,
+              "per_node": {
+                "A672": {
+                  "read_bytes": 7864315904,
+                  "write_bytes": 45561204736
+                },
+                "A601": {
+                  "read_bytes": 8254873600,
+                  "write_bytes": 47280635904
+                },
+                "A635": {
+                  "read_bytes": 7288524800,
+                  "write_bytes": 42854805504
+                },
+                "A368": {
+                  "read_bytes": 11151245312,
+                  "write_bytes": 48403984384
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "elapsed_seconds": 1507.96
+}

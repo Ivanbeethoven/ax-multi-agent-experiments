@@ -1,0 +1,792 @@
+{
+  "experiment": "supp-osdi-023-posix-and-preempt",
+  "seeds": [
+    2026111501,
+    2026111502,
+    2026111503
+  ],
+  "zero_hash_direct_byte_verify": true,
+  "part1_pjdfstest": {
+    "files_total": 238,
+    "files_passed": 237,
+    "files_failed": 1,
+    "assertions_total": 8798,
+    "assertions_passed": 8764,
+    "assertions_failed": 6,
+    "assertions_todo": 28,
+    "assertions_skipped": 0,
+    "pass_rate_files_pct": 99.58,
+    "pass_rate_assertions_pct": 99.932,
+    "by_category": {
+      "chflags": {
+        "files_total": 14,
+        "files_passed": 14,
+        "files_failed": 0,
+        "assertions_total": 14,
+        "assertions_passed": 14,
+        "assertions_failed": 0,
+        "assertions_todo": 0,
+        "assertions_skipped": 0,
+        "elapsed_seconds": 1.3,
+        "failures": []
+      },
+      "chmod": {
+        "files_total": 13,
+        "files_passed": 12,
+        "files_failed": 1,
+        "assertions_total": 327,
+        "assertions_passed": 321,
+        "assertions_failed": 6,
+        "assertions_todo": 0,
+        "assertions_skipped": 0,
+        "elapsed_seconds": 17.51,
+        "failures": [
+          {
+            "category": "chmod",
+            "file": "chmod/12.t",
+            "returncode": 1,
+            "failed_assertions": 6,
+            "total_assertions": 14,
+            "sample_failures": [
+              "not ok 3 - tried '-u 65534 -g 65534 open pjdfstest_e7fcce9e9e8e852669da9edf07bc28eb O_WRONLY : write 0 x : fstat 0 mode', expected 0777, got EACCES",
+              "not ok 4 - tried 'stat pjdfstest_e7fcce9e9e8e852669da9edf07bc28eb mode', expected 0777, got 04777",
+              "not ok 7 - tried '-u 65534 -g 65534 open pjdfstest_e7fcce9e9e8e852669da9edf07bc28eb O_RDWR : write 0 x : fstat 0 mode', expected 0777, got EACCES",
+              "not ok 8 - tried 'stat pjdfstest_e7fcce9e9e8e852669da9edf07bc28eb mode', expected 0777, got 02777",
+              "not ok 11 - tried '-u 65534 -g 65534 open pjdfstest_e7fcce9e9e8e852669da9edf07bc28eb O_RDWR : write 0 x : fstat 0 mode', expected 0777, got EACCES",
+              "not ok 12 - tried 'stat pjdfstest_e7fcce9e9e8e852669da9edf07bc28eb mode', expected 0777, got 06777"
+            ]
+          }
+        ]
+      },
+      "chown": {
+        "files_total": 11,
+        "files_passed": 11,
+        "files_failed": 0,
+        "assertions_total": 1497,
+        "assertions_passed": 1470,
+        "assertions_failed": 0,
+        "assertions_todo": 27,
+        "assertions_skipped": 0,
+        "elapsed_seconds": 88.98,
+        "failures": []
+      },
+      "ftruncate": {
+        "files_total": 15,
+        "files_passed": 15,
+        "files_failed": 0,
+        "assertions_total": 89,
+        "assertions_passed": 89,
+        "assertions_failed": 0,
+        "assertions_todo": 0,
+        "assertions_skipped": 0,
+        "elapsed_seconds": 5.86,
+        "failures": []
+      },
+      "granular": {
+        "files_total": 7,
+        "files_passed": 7,
+        "files_failed": 0,
+        "assertions_total": 7,
+        "assertions_passed": 7,
+        "assertions_failed": 0,
+        "assertions_todo": 0,
+        "assertions_skipped": 0,
+        "elapsed_seconds": 0.6,
+        "failures": []
+      },
+      "link": {
+        "files_total": 18,
+        "files_passed": 18,
+        "files_failed": 0,
+        "assertions_total": 359,
+        "assertions_passed": 359,
+        "assertions_failed": 0,
+        "assertions_todo": 0,
+        "assertions_skipped": 0,
+        "elapsed_seconds": 15.97,
+        "failures": []
+      },
+      "mkdir": {
+        "files_total": 13,
+        "files_passed": 13,
+        "files_failed": 0,
+        "assertions_total": 118,
+        "assertions_passed": 118,
+        "assertions_failed": 0,
+        "assertions_todo": 0,
+        "assertions_skipped": 0,
+        "elapsed_seconds": 4.83,
+        "failures": []
+      },
+      "mkfifo": {
+        "files_total": 13,
+        "files_passed": 13,
+        "files_failed": 0,
+        "assertions_total": 120,
+        "assertions_passed": 120,
+        "assertions_failed": 0,
+        "assertions_todo": 0,
+        "assertions_skipped": 0,
+        "elapsed_seconds": 4.84,
+        "failures": []
+      },
+      "mknod": {
+        "files_total": 12,
+        "files_passed": 12,
+        "files_failed": 0,
+        "assertions_total": 186,
+        "assertions_passed": 186,
+        "assertions_failed": 0,
+        "assertions_todo": 0,
+        "assertions_skipped": 0,
+        "elapsed_seconds": 7.14,
+        "failures": []
+      },
+      "open": {
+        "files_total": 27,
+        "files_passed": 27,
+        "files_failed": 0,
+        "assertions_total": 337,
+        "assertions_passed": 337,
+        "assertions_failed": 0,
+        "assertions_todo": 0,
+        "assertions_skipped": 0,
+        "elapsed_seconds": 9.62,
+        "failures": []
+      },
+      "posix_fallocate": {
+        "files_total": 1,
+        "files_passed": 1,
+        "files_failed": 0,
+        "assertions_total": 1,
+        "assertions_passed": 1,
+        "assertions_failed": 0,
+        "assertions_todo": 0,
+        "assertions_skipped": 0,
+        "elapsed_seconds": 0.09,
+        "failures": []
+      },
+      "rename": {
+        "files_total": 25,
+        "files_passed": 25,
+        "files_failed": 0,
+        "assertions_total": 4857,
+        "assertions_passed": 4857,
+        "assertions_failed": 0,
+        "assertions_todo": 0,
+        "assertions_skipped": 0,
+        "elapsed_seconds": 51.08,
+        "failures": []
+      },
+      "rmdir": {
+        "files_total": 16,
+        "files_passed": 16,
+        "files_failed": 0,
+        "assertions_total": 145,
+        "assertions_passed": 145,
+        "assertions_failed": 0,
+        "assertions_todo": 0,
+        "assertions_skipped": 0,
+        "elapsed_seconds": 5.33,
+        "failures": []
+      },
+      "symlink": {
+        "files_total": 13,
+        "files_passed": 13,
+        "files_failed": 0,
+        "assertions_total": 95,
+        "assertions_passed": 95,
+        "assertions_failed": 0,
+        "assertions_todo": 0,
+        "assertions_skipped": 0,
+        "elapsed_seconds": 4.67,
+        "failures": []
+      },
+      "truncate": {
+        "files_total": 15,
+        "files_passed": 15,
+        "files_failed": 0,
+        "assertions_total": 84,
+        "assertions_passed": 84,
+        "assertions_failed": 0,
+        "assertions_todo": 0,
+        "assertions_skipped": 0,
+        "elapsed_seconds": 5.78,
+        "failures": []
+      },
+      "unlink": {
+        "files_total": 15,
+        "files_passed": 15,
+        "files_failed": 0,
+        "assertions_total": 440,
+        "assertions_passed": 439,
+        "assertions_failed": 0,
+        "assertions_todo": 1,
+        "assertions_skipped": 0,
+        "elapsed_seconds": 23.39,
+        "failures": []
+      },
+      "utimensat": {
+        "files_total": 10,
+        "files_passed": 10,
+        "files_failed": 0,
+        "assertions_total": 122,
+        "assertions_passed": 122,
+        "assertions_failed": 0,
+        "assertions_todo": 0,
+        "assertions_skipped": 0,
+        "elapsed_seconds": 2.97,
+        "failures": []
+      }
+    },
+    "failures": [
+      {
+        "category": "chmod",
+        "file": "chmod/12.t",
+        "returncode": 1,
+        "failed_assertions": 6,
+        "total_assertions": 14,
+        "sample_failures": [
+          "not ok 3 - tried '-u 65534 -g 65534 open pjdfstest_e7fcce9e9e8e852669da9edf07bc28eb O_WRONLY : write 0 x : fstat 0 mode', expected 0777, got EACCES",
+          "not ok 4 - tried 'stat pjdfstest_e7fcce9e9e8e852669da9edf07bc28eb mode', expected 0777, got 04777",
+          "not ok 7 - tried '-u 65534 -g 65534 open pjdfstest_e7fcce9e9e8e852669da9edf07bc28eb O_RDWR : write 0 x : fstat 0 mode', expected 0777, got EACCES",
+          "not ok 8 - tried 'stat pjdfstest_e7fcce9e9e8e852669da9edf07bc28eb mode', expected 0777, got 02777",
+          "not ok 11 - tried '-u 65534 -g 65534 open pjdfstest_e7fcce9e9e8e852669da9edf07bc28eb O_RDWR : write 0 x : fstat 0 mode', expected 0777, got EACCES",
+          "not ok 12 - tried 'stat pjdfstest_e7fcce9e9e8e852669da9edf07bc28eb mode', expected 0777, got 06777"
+        ]
+      }
+    ],
+    "elapsed_seconds": 250.03,
+    "workspace_mode": "brewfs-packed (Overlay writable workspace + Packed lower snapshot)",
+    "a355_byte_verify": {
+      "checked": 201,
+      "mismatches": 0,
+      "passed": true
+    }
+  },
+  "timestamp_utc": "2026-12-07T02:01:56.121966+00:00",
+  "part2_preempt_kill9_ttl": {
+    "binary": "/srv/ax-cluster/direct/bin/brewfs-ttl",
+    "ttls_seconds": [
+      5,
+      15,
+      60
+    ],
+    "seeds": [
+      2026111501,
+      2026111502,
+      2026111503
+    ],
+    "concurrent_mounts": 64,
+    "by_ttl": {
+      "5s": {
+        "ttl_seconds": 5,
+        "heartbeat_interval_ms": 1667,
+        "redis_heartbeat_ops_per_sec": {
+          "median": 3086.006,
+          "min": 3062.562,
+          "max": 3186.711,
+          "cv_pct": 2.14,
+          "rounds": [
+            3086.006,
+            3186.711,
+            3062.562
+          ]
+        },
+        "redis_heartbeat_ops_per_mount_per_sec": {
+          "median": 48.219,
+          "min": 47.852,
+          "max": 49.792,
+          "cv_pct": 2.14,
+          "rounds": [
+            48.219,
+            49.792,
+            47.852
+          ]
+        },
+        "rejected_attempts_before_expiry": {
+          "median": 24.0,
+          "min": 24.0,
+          "max": 25.0,
+          "cv_pct": 2.41,
+          "rounds": [
+            25.0,
+            24.0,
+            24.0
+          ]
+        },
+        "kill_to_mount_ready_seconds": {
+          "median": 5.792,
+          "min": 5.758,
+          "max": 5.796,
+          "cv_pct": 0.36,
+          "rounds": [
+            5.796,
+            5.758,
+            5.792
+          ]
+        },
+        "kill_to_writable_seconds": {
+          "median": 5.843,
+          "min": 5.805,
+          "max": 5.848,
+          "cv_pct": 0.4,
+          "rounds": [
+            5.848,
+            5.805,
+            5.843
+          ]
+        },
+        "kill_to_byte_verified_seconds": {
+          "median": 6.233,
+          "min": 6.171,
+          "max": 6.241,
+          "cv_pct": 0.61,
+          "rounds": [
+            6.241,
+            6.171,
+            6.233
+          ]
+        },
+        "all_verified": true,
+        "rounds": [
+          {
+            "ttl_seconds": 5,
+            "heartbeat_interval_ms": 1667,
+            "round": 1,
+            "seed": 2026111501,
+            "concurrent_mounts": 64,
+            "lease_log_proof": "2026-12-07T01:46:49.772127Z  INFO brewfs::cli: resolved workspace lease timing, lease_ttl_ms: 5000, heartbeat_interval_ms: 1667",
+            "heartbeat_window_seconds": 60.0002,
+            "redis_heartbeat_commands_delta": 185161,
+            "redis_heartbeat_ops_per_sec": 3086.006,
+            "redis_heartbeat_ops_per_mount_per_sec": 48.2188,
+            "redis_cmdstats_delta": {
+              "auth": 14,
+              "set": 6945,
+              "get": 62789,
+              "zadd": 6945,
+              "time": 21739,
+              "info": 14,
+              "type": 29136,
+              "evalsha": 21852,
+              "strlen": 36420
+            },
+            "pre_kill_written_bytes": 4456448,
+            "rejected_attempts_before_expiry": 25,
+            "first_fenced_error_excerpt": "Error: workspace is busy",
+            "kill_to_mount_ready_seconds": 5.7965,
+            "kill_to_writable_seconds": 5.8476,
+            "kill_to_byte_verified_seconds": 6.2409,
+            "verified_bytes": 4460544,
+            "mismatches": 0,
+            "verified": true
+          },
+          {
+            "ttl_seconds": 5,
+            "heartbeat_interval_ms": 1667,
+            "round": 2,
+            "seed": 2026111502,
+            "concurrent_mounts": 64,
+            "lease_log_proof": "2026-12-07T01:48:09.755921Z  INFO brewfs::cli: resolved workspace lease timing, lease_ttl_ms: 5000, heartbeat_interval_ms: 1667",
+            "heartbeat_window_seconds": 60.0001,
+            "redis_heartbeat_commands_delta": 191203,
+            "redis_heartbeat_ops_per_sec": 3186.711,
+            "redis_heartbeat_ops_per_mount_per_sec": 49.7924,
+            "redis_cmdstats_delta": {
+              "auth": 14,
+              "set": 6960,
+              "get": 64867,
+              "zadd": 6960,
+              "time": 22465,
+              "info": 14,
+              "type": 30204,
+              "evalsha": 22662,
+              "strlen": 37771
+            },
+            "pre_kill_written_bytes": 4456448,
+            "rejected_attempts_before_expiry": 24,
+            "first_fenced_error_excerpt": "Error: workspace is busy",
+            "kill_to_mount_ready_seconds": 5.7584,
+            "kill_to_writable_seconds": 5.8047,
+            "kill_to_byte_verified_seconds": 6.1712,
+            "verified_bytes": 4460544,
+            "mismatches": 0,
+            "verified": true
+          },
+          {
+            "ttl_seconds": 5,
+            "heartbeat_interval_ms": 1667,
+            "round": 3,
+            "seed": 2026111503,
+            "concurrent_mounts": 64,
+            "lease_log_proof": "2026-12-07T01:49:28.984032Z  INFO brewfs::cli: resolved workspace lease timing, lease_ttl_ms: 5000, heartbeat_interval_ms: 1667",
+            "heartbeat_window_seconds": 60.0001,
+            "redis_heartbeat_commands_delta": 183754,
+            "redis_heartbeat_ops_per_sec": 3062.562,
+            "redis_heartbeat_ops_per_mount_per_sec": 47.8525,
+            "redis_cmdstats_delta": {
+              "auth": 14,
+              "set": 6948,
+              "get": 62263,
+              "zadd": 6948,
+              "time": 21556,
+              "info": 14,
+              "type": 28860,
+              "evalsha": 21645,
+              "strlen": 36075
+            },
+            "pre_kill_written_bytes": 4456448,
+            "rejected_attempts_before_expiry": 24,
+            "first_fenced_error_excerpt": "Error: workspace is busy",
+            "kill_to_mount_ready_seconds": 5.7917,
+            "kill_to_writable_seconds": 5.8432,
+            "kill_to_byte_verified_seconds": 6.2329,
+            "verified_bytes": 4460544,
+            "mismatches": 0,
+            "verified": true
+          }
+        ]
+      },
+      "15s": {
+        "ttl_seconds": 15,
+        "heartbeat_interval_ms": 5000,
+        "redis_heartbeat_ops_per_sec": {
+          "median": 1073.165,
+          "min": 1070.932,
+          "max": 1140.163,
+          "cv_pct": 3.67,
+          "rounds": [
+            1073.165,
+            1140.163,
+            1070.932
+          ]
+        },
+        "redis_heartbeat_ops_per_mount_per_sec": {
+          "median": 16.768,
+          "min": 16.733,
+          "max": 17.815,
+          "cv_pct": 3.67,
+          "rounds": [
+            16.768,
+            17.815,
+            16.733
+          ]
+        },
+        "rejected_attempts_before_expiry": {
+          "median": 71.0,
+          "min": 71.0,
+          "max": 72.0,
+          "cv_pct": 0.81,
+          "rounds": [
+            71.0,
+            72.0,
+            71.0
+          ]
+        },
+        "kill_to_mount_ready_seconds": {
+          "median": 14.87,
+          "min": 14.829,
+          "max": 14.87,
+          "cv_pct": 0.16,
+          "rounds": [
+            14.829,
+            14.87,
+            14.87
+          ]
+        },
+        "kill_to_writable_seconds": {
+          "median": 14.915,
+          "min": 14.874,
+          "max": 14.918,
+          "cv_pct": 0.16,
+          "rounds": [
+            14.874,
+            14.915,
+            14.918
+          ]
+        },
+        "kill_to_byte_verified_seconds": {
+          "median": 15.273,
+          "min": 15.251,
+          "max": 15.296,
+          "cv_pct": 0.15,
+          "rounds": [
+            15.273,
+            15.251,
+            15.296
+          ]
+        },
+        "all_verified": true,
+        "rounds": [
+          {
+            "ttl_seconds": 15,
+            "heartbeat_interval_ms": 5000,
+            "round": 1,
+            "seed": 2026111501,
+            "concurrent_mounts": 64,
+            "lease_log_proof": "2026-12-07T01:50:48.196110Z  INFO brewfs::cli: resolved workspace lease timing, lease_ttl_ms: 15000, heartbeat_interval_ms: 5000",
+            "heartbeat_window_seconds": 60.0001,
+            "redis_heartbeat_commands_delta": 64390,
+            "redis_heartbeat_ops_per_sec": 1073.165,
+            "redis_heartbeat_ops_per_mount_per_sec": 16.7682,
+            "redis_cmdstats_delta": {
+              "auth": 14,
+              "set": 2304,
+              "get": 21762,
+              "zadd": 2304,
+              "time": 7536,
+              "info": 14,
+              "type": 10152,
+              "evalsha": 7614,
+              "strlen": 12690
+            },
+            "pre_kill_written_bytes": 4456448,
+            "rejected_attempts_before_expiry": 71,
+            "first_fenced_error_excerpt": "Error: workspace is busy",
+            "kill_to_mount_ready_seconds": 14.8287,
+            "kill_to_writable_seconds": 14.8743,
+            "kill_to_byte_verified_seconds": 15.2733,
+            "verified_bytes": 4460544,
+            "mismatches": 0,
+            "verified": true
+          },
+          {
+            "ttl_seconds": 15,
+            "heartbeat_interval_ms": 5000,
+            "round": 2,
+            "seed": 2026111502,
+            "concurrent_mounts": 64,
+            "lease_log_proof": "2026-12-07T01:52:20.052649Z  INFO brewfs::cli: resolved workspace lease timing, lease_ttl_ms: 15000, heartbeat_interval_ms: 5000",
+            "heartbeat_window_seconds": 60.0002,
+            "redis_heartbeat_commands_delta": 68410,
+            "redis_heartbeat_ops_per_sec": 1140.163,
+            "redis_heartbeat_ops_per_mount_per_sec": 17.815,
+            "redis_cmdstats_delta": {
+              "auth": 14,
+              "set": 2304,
+              "get": 23142,
+              "zadd": 2304,
+              "time": 8016,
+              "info": 14,
+              "type": 10872,
+              "evalsha": 8154,
+              "strlen": 13590
+            },
+            "pre_kill_written_bytes": 4456448,
+            "rejected_attempts_before_expiry": 72,
+            "first_fenced_error_excerpt": "Error: workspace is busy",
+            "kill_to_mount_ready_seconds": 14.87,
+            "kill_to_writable_seconds": 14.9147,
+            "kill_to_byte_verified_seconds": 15.2508,
+            "verified_bytes": 4460544,
+            "mismatches": 0,
+            "verified": true
+          },
+          {
+            "ttl_seconds": 15,
+            "heartbeat_interval_ms": 5000,
+            "round": 3,
+            "seed": 2026111503,
+            "concurrent_mounts": 64,
+            "lease_log_proof": "2026-12-07T01:53:51.517926Z  INFO brewfs::cli: resolved workspace lease timing, lease_ttl_ms: 15000, heartbeat_interval_ms: 5000",
+            "heartbeat_window_seconds": 60.0001,
+            "redis_heartbeat_commands_delta": 64256,
+            "redis_heartbeat_ops_per_sec": 1070.932,
+            "redis_heartbeat_ops_per_mount_per_sec": 16.7333,
+            "redis_cmdstats_delta": {
+              "auth": 14,
+              "set": 2304,
+              "get": 21716,
+              "zadd": 2304,
+              "time": 7520,
+              "info": 14,
+              "type": 10128,
+              "evalsha": 7596,
+              "strlen": 12660
+            },
+            "pre_kill_written_bytes": 4456448,
+            "rejected_attempts_before_expiry": 71,
+            "first_fenced_error_excerpt": "Error: workspace is busy",
+            "kill_to_mount_ready_seconds": 14.8701,
+            "kill_to_writable_seconds": 14.9181,
+            "kill_to_byte_verified_seconds": 15.2961,
+            "verified_bytes": 4460544,
+            "mismatches": 0,
+            "verified": true
+          }
+        ]
+      },
+      "60s": {
+        "ttl_seconds": 60,
+        "heartbeat_interval_ms": 20000,
+        "redis_heartbeat_ops_per_sec": {
+          "median": 263.616,
+          "min": 256.916,
+          "max": 265.849,
+          "cv_pct": 1.76,
+          "rounds": [
+            263.616,
+            265.849,
+            256.916
+          ]
+        },
+        "redis_heartbeat_ops_per_mount_per_sec": {
+          "median": 4.119,
+          "min": 4.014,
+          "max": 4.154,
+          "cv_pct": 1.76,
+          "rounds": [
+            4.119,
+            4.154,
+            4.014
+          ]
+        },
+        "rejected_attempts_before_expiry": {
+          "median": 213.0,
+          "min": 210.0,
+          "max": 214.0,
+          "cv_pct": 0.98,
+          "rounds": [
+            210.0,
+            214.0,
+            213.0
+          ]
+        },
+        "kill_to_mount_ready_seconds": {
+          "median": 42.371,
+          "min": 42.31,
+          "max": 42.385,
+          "cv_pct": 0.09,
+          "rounds": [
+            42.385,
+            42.31,
+            42.371
+          ]
+        },
+        "kill_to_writable_seconds": {
+          "median": 42.417,
+          "min": 42.359,
+          "max": 42.436,
+          "cv_pct": 0.09,
+          "rounds": [
+            42.436,
+            42.359,
+            42.417
+          ]
+        },
+        "kill_to_byte_verified_seconds": {
+          "median": 42.795,
+          "min": 42.765,
+          "max": 42.822,
+          "cv_pct": 0.07,
+          "rounds": [
+            42.822,
+            42.765,
+            42.795
+          ]
+        },
+        "all_verified": true,
+        "rounds": [
+          {
+            "ttl_seconds": 60,
+            "heartbeat_interval_ms": 20000,
+            "round": 1,
+            "seed": 2026111501,
+            "concurrent_mounts": 64,
+            "lease_log_proof": "2026-12-07T01:55:22.552867Z  INFO brewfs::cli: resolved workspace lease timing, lease_ttl_ms: 60000, heartbeat_interval_ms: 20000",
+            "heartbeat_window_seconds": 60.0001,
+            "redis_heartbeat_commands_delta": 15817,
+            "redis_heartbeat_ops_per_sec": 263.616,
+            "redis_heartbeat_ops_per_mount_per_sec": 4.119,
+            "redis_cmdstats_delta": {
+              "auth": 14,
+              "set": 576,
+              "get": 5337,
+              "zadd": 576,
+              "time": 1848,
+              "info": 14,
+              "type": 2484,
+              "evalsha": 1863,
+              "strlen": 3105
+            },
+            "pre_kill_written_bytes": 4456448,
+            "rejected_attempts_before_expiry": 210,
+            "first_fenced_error_excerpt": "Error: workspace is busy",
+            "kill_to_mount_ready_seconds": 42.3853,
+            "kill_to_writable_seconds": 42.4363,
+            "kill_to_byte_verified_seconds": 42.8221,
+            "verified_bytes": 4460544,
+            "mismatches": 0,
+            "verified": true
+          },
+          {
+            "ttl_seconds": 60,
+            "heartbeat_interval_ms": 20000,
+            "round": 2,
+            "seed": 2026111502,
+            "concurrent_mounts": 64,
+            "lease_log_proof": "2026-12-07T01:57:29.232726Z  INFO brewfs::cli: resolved workspace lease timing, lease_ttl_ms: 60000, heartbeat_interval_ms: 20000",
+            "heartbeat_window_seconds": 60.0002,
+            "redis_heartbeat_commands_delta": 15951,
+            "redis_heartbeat_ops_per_sec": 265.849,
+            "redis_heartbeat_ops_per_mount_per_sec": 4.1539,
+            "redis_cmdstats_delta": {
+              "auth": 14,
+              "set": 576,
+              "get": 5383,
+              "zadd": 576,
+              "time": 1864,
+              "info": 14,
+              "type": 2508,
+              "evalsha": 1881,
+              "strlen": 3135
+            },
+            "pre_kill_written_bytes": 4456448,
+            "rejected_attempts_before_expiry": 214,
+            "first_fenced_error_excerpt": "Error: workspace is busy",
+            "kill_to_mount_ready_seconds": 42.3099,
+            "kill_to_writable_seconds": 42.3593,
+            "kill_to_byte_verified_seconds": 42.765,
+            "verified_bytes": 4460544,
+            "mismatches": 0,
+            "verified": true
+          },
+          {
+            "ttl_seconds": 60,
+            "heartbeat_interval_ms": 20000,
+            "round": 3,
+            "seed": 2026111503,
+            "concurrent_mounts": 64,
+            "lease_log_proof": "2026-12-07T01:59:35.739216Z  INFO brewfs::cli: resolved workspace lease timing, lease_ttl_ms: 60000, heartbeat_interval_ms: 20000",
+            "heartbeat_window_seconds": 60.0001,
+            "redis_heartbeat_commands_delta": 15415,
+            "redis_heartbeat_ops_per_sec": 256.916,
+            "redis_heartbeat_ops_per_mount_per_sec": 4.0143,
+            "redis_cmdstats_delta": {
+              "auth": 14,
+              "set": 576,
+              "get": 5199,
+              "zadd": 576,
+              "time": 1800,
+              "info": 14,
+              "type": 2412,
+              "evalsha": 1809,
+              "strlen": 3015
+            },
+            "pre_kill_written_bytes": 4456448,
+            "rejected_attempts_before_expiry": 213,
+            "first_fenced_error_excerpt": "Error: workspace is busy",
+            "kill_to_mount_ready_seconds": 42.3713,
+            "kill_to_writable_seconds": 42.4172,
+            "kill_to_byte_verified_seconds": 42.795,
+            "verified_bytes": 4460544,
+            "mismatches": 0,
+            "verified": true
+          }
+        ]
+      }
+    }
+  },
+  "elapsed_seconds": 923.1
+}
